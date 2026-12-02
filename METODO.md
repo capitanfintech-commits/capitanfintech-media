@@ -40,22 +40,22 @@ Guía para preparar y programar cada semana el contenido de @capitanfintech en I
 
 ## La semana tipo
 
-Todo se publica a las 12:30 p. m. hora de Caracas (UTC-4). El plan gratuito de Buffer admite 10 publicaciones programadas a la vez: 6 de X y 4 de Instagram.
+Todo se publica a las 12:30 p. m. hora de Caracas (UTC-4). El plan gratuito de Buffer admite 10 publicaciones programadas a la vez: 5 de X y 5 de Instagram (2 carruseles y 3 reels). Las historias del parte diario se publican al momento y no ocupan cupo.
 
 | Día | X | Instagram |
 |---|---|---|
 | Lunes | Gancho del tema de la semana | Carrusel 1 (el tema más amplio y cercano) |
-| Martes | Un concepto en una frase | |
+| Martes | Un concepto en una frase | Reel 1 |
 | Miércoles | Hilo de 4 o 5 partes | Carrusel 2 |
-| Jueves | Pregunta a la audiencia | |
-| Viernes | Lista práctica (errores, pasos, señales) | Carrusel 3 |
-| Sábado | Opinión propia de la marca | |
-| Domingo | | Carrusel 4 (cierra el tema de la semana) |
+| Jueves | Pregunta a la audiencia | Reel 2 |
+| Viernes | Lista práctica u opinión de la marca | |
+| Sábado | | Reel 3 |
 
-La semana tiene un hilo conductor: los cuatro carruseles y los posts de X se apoyan entre sí.
+La semana tiene un hilo conductor: los carruseles, los reels y los posts de X se apoyan entre sí.
 
 - **X:** máximo 280 caracteres por post, sin enlaces, un solo hashtag (`#FintechArmy`) como mucho.
-- **Instagram:** carruseles de 6 o 7 láminas. Descripción con gancho, resumen, pregunta y 5 hashtags.
+- **Instagram, carruseles:** 6 o 7 láminas. Descripción con gancho, resumen, pregunta y 5 hashtags.
+- **Instagram, reels:** 12 a 25 segundos de texto animado. Descripción corta con la misma pregunta del cierre y 5 hashtags.
 
 ## Cómo se hacen los carruseles
 
@@ -117,4 +117,20 @@ En la misma pasada diaria se revisan las noticias del día en finanzas, cripto, 
 
 ## Reels
 
-Los reels son la prioridad para despertar la cuenta: el primer carrusel alcanzó a 27 personas con 35 mil seguidores, mientras los reels antiguos tenían entre 800 y 5.500 vistas. Por ahora son de texto animado sin voz. Cada semana se mide su alcance contra los carruseles.
+Los reels son la prioridad para despertar la cuenta: el primer carrusel alcanzó a 27 personas con 35 mil seguidores, mientras los reels antiguos tenían entre 800 y 5.500 vistas. Por ahora son de texto animado sin voz ni música. Cada semana se mide su alcance contra los carruseles.
+
+### Formatos que funcionan (estudio de reels en inglés, diciembre de 2026)
+
+1. **Gancho con dato o pregunta provocadora** en los dos primeros segundos ("Solo habrá 21 millones de bitcoins").
+2. **Noticia grande explicada en menos de 30 segundos.**
+3. **Cierre que pide una acción concreta y fácil:** comentar una palabra, un número, sí o no.
+
+Los más vistos duran entre 7 y 30 segundos. No se promete enviar nada a quien comente, porque no hay forma de cumplirlo automáticamente.
+
+### Cómo se hacen
+
+1. Antes de producir, revisa en Buffer si ya hay reels programados para esa semana. Si los hay, no hagas más.
+2. Escribe un guion `.json` por reel en `AAAA-MM-DD/reels/` (modelos en `2026-12-07/reels/`). Escenas: `gancho`, `texto` y `cierre`. Líneas cortas, una idea por escena, entre 5 y 6 escenas.
+3. Dibuja las muestras y MÍRALAS antes de generar el video: `python3 reel.py ../AAAA-MM-DD/reels/01-tema.json /tmp/muestras --muestras` (desde `herramientas`). Corrige las líneas que se partan mal.
+4. Genera el video: `python3 reel.py ../AAAA-MM-DD/reels/01-tema.json ../AAAA-MM-DD/reels/01-tema.mp4`
+5. Commit y push. En Buffer se programa con un `asset` de tipo `video` (dirección de raw.githubusercontent.com fijada al commit) y `metadata.instagram` con `type: reel` y `shouldShareToFeed: true`.
