@@ -1,0 +1,52 @@
+name: Reels con voz
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/reels-voz/*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reels-voz
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar herramientas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install --quiet pillow
+      - name: Generar los reels que falten
+        run: |
+          cd herramientas
+          for guion in ../*/reels-voz/*.json; do
+            salida="${guion%.json}.mp4"
+            if [ ! -f "$salida" ]; then
+              echo "Generando $salida"
+              python3 reel_voz.py "$guion" "$salida"
+            fi
+          done
+      - name: Guardar los videos
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add -A '*/reels-voz/*.mp4'
+          if git diff --cached --quiet; then
+            echo "Nada nuevo"
+          else
+            git commit -m "Reels con voz generados [skip ci]"
+            git pull --rebase --quiet
+            git push
+          fi

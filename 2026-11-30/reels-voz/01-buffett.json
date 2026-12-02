@@ -1,0 +1,74 @@
+{
+  "etiqueta": "WARREN BUFFETT 1930–2026",
+  "escenas": [
+    {
+      "texto": "Esta semana murió un hombre con 160 mil millones de dólares, que vivía en la misma casa que compró de joven.",
+      "dato": "$160.000 M",
+      "tam_dato": 140,
+      "resalta": [
+        "160 mil millones",
+        "misma casa"
+      ],
+      "audio": "https://api.apify.com/v2/key-value-stores/LlNJWcBUjJOG0KVgD/records/audio-001.mp3?signature=15ePOB255iSHlpMITVW2Y",
+      "segundos": 6.69
+    },
+    {
+      "texto": "Se llamaba Warren Buffett, y fue uno de los inversores más respetados de la historia.",
+      "resalta": [
+        "Warren Buffett"
+      ],
+      "audio": "https://api.apify.com/v2/key-value-stores/LlNJWcBUjJOG0KVgD/records/audio-002.mp3?signature=uAoXXLVD6i3DxGSxq5Dv",
+      "segundos": 5.2
+    },
+    {
+      "texto": "Su método no tenía trucos: comprar buenos negocios que entendía, y esperar. Años. Décadas.",
+      "resalta": [
+        "y esperar.",
+        "Años.",
+        "Décadas."
+      ],
+      "audio": "https://api.apify.com/v2/key-value-stores/LlNJWcBUjJOG0KVgD/records/audio-003.mp3?signature=UxBtuNKW9ylks1Bj2yez",
+      "segundos": 7.89
+    },
+    {
+      "texto": "Dirigió su empresa, Berkshire Hathaway, durante seis décadas.",
+      "dato": "60 años",
+      "resalta": [
+        "seis décadas"
+      ],
+      "audio": "https://api.apify.com/v2/key-value-stores/LlNJWcBUjJOG0KVgD/records/audio-004.mp3?signature=ojwUkAHeCPJ49U0wv3hs",
+      "segundos": 4.31
+    },
+    {
+      "texto": "Y aquí viene lo más increíble: prometió donar el 99% de su fortuna.",
+      "dato": "99%",
+      "tam_dato": 200,
+      "resalta": [
+        "99%"
+      ],
+      "audio": "https://api.apify.com/v2/key-value-stores/LlNJWcBUjJOG0KVgD/records/audio-005.mp3?signature=n96zdkbCSTJFbTERxMYx",
+      "segundos": 5.69
+    },
+    {
+      "texto": "La lección para ti no es hacerte millonario mañana.",
+      "audio": "https://api.apify.com/v2/key-value-stores/LlNJWcBUjJOG0KVgD/records/audio-006.mp3?signature=1IzQCj5ksdXfce2rG5Q9W",
+      "segundos": 3.24
+    },
+    {
+      "texto": "Es que la riqueza de verdad se construye con paciencia, no con apuros.",
+      "resalta": [
+        "con paciencia"
+      ],
+      "audio": "https://api.apify.com/v2/key-value-stores/LlNJWcBUjJOG0KVgD/records/audio-007.mp3?signature=10Y8icNxunsVZviwWr42H",
+      "segundos": 4.21
+    },
+    {
+      "texto": "Sígueme, que el jueves te cuento sus tres reglas.",
+      "resalta": [
+        "tres reglas"
+      ],
+      "audio": "https://api.apify.com/v2/key-value-stores/LlNJWcBUjJOG0KVgD/records/audio-008.mp3?signature=3t8zMcBxvatfpyTVKn8r",
+      "segundos": 3.34
+    }
+  ]
+}

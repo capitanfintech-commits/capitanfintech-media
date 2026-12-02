@@ -21,7 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def font(weight, size):
-    return ImageFont.truetype(f"{FD}Poppins-{weight}.ttf", size)
+    local = os.path.join(HERE, "fuentes", f"Poppins-{weight}.ttf")
+    return ImageFont.truetype(local if os.path.exists(local) else f"{FD}Poppins-{weight}.ttf", size)
 
 
 def symbol(height):
