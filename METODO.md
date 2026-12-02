@@ -117,20 +117,29 @@ En la misma pasada diaria se revisan las noticias del día en finanzas, cripto, 
 
 ## Reels
 
-Los reels son la prioridad para despertar la cuenta: el primer carrusel alcanzó a 27 personas con 35 mil seguidores, mientras los reels antiguos tenían entre 800 y 5.500 vistas. Por ahora son de texto animado sin voz ni música. Cada semana se mide su alcance contra los carruseles.
+Los reels son la prioridad para despertar la cuenta: el primer carrusel alcanzó a 27 personas con 35 mil seguidores, mientras los reels antiguos tenían entre 800 y 5.500 vistas. **Siempre llevan voz y subtítulos; nunca se publican mudos.** Cada semana se mide su alcance contra los carruseles.
 
-### Formatos que funcionan (estudio de reels en inglés, diciembre de 2026)
+### Lo que hacen las cuentas en inglés que funcionan (estudio de diciembre de 2026)
 
-1. **Gancho con dato o pregunta provocadora** en los dos primeros segundos ("Solo habrá 21 millones de bitcoins").
-2. **Noticia grande explicada en menos de 30 segundos.**
-3. **Cierre que pide una acción concreta y fácil:** comentar una palabra, un número, sí o no.
+De los 10 reels más destacados de 7 cuentas de finanzas e IA: todos tienen voz, duran entre 45 y 100 segundos, cuentan una historia o noticia concreta (con nombre, cifra y giro) y llevan subtítulos. Ninguno es una lista de definiciones. Estructuras de gancho que se repiten:
 
-Los más vistos duran entre 7 y 30 segundos. No se promete enviar nada a quien comente, porque no hay forma de cumplirlo automáticamente.
+1. **Confesión o dato que choca, con giro:** "Murió con 160 mil millones y vivía en la misma casa de siempre".
+2. **Lo que parece una cosa y es otra:** un objeto, una empresa o una noticia que no es lo que aparenta.
+3. **Escalada:** "empezó con X, siguió con Y y ahora se puede Z".
+4. **La caída o subida del día explicada con una metáfora** y una postura tranquila.
+5. **Pregunta de curiosidad** sobre cómo funciona algo que todos conocen.
+6. **Algo de moda (serie, película, noticia viral) como puerta** a un tema de dinero.
 
-### Cómo se hacen
+Se copia la estructura, nunca el guion: los datos, los ejemplos y la redacción son propios y pensados para Latinoamérica. Los temas salen de la actualidad de la semana, no de definiciones genéricas. El cierre pide una acción fácil (seguir, comentar una palabra) sin prometer enviar nada.
+
+### Cómo se hacen (voz + subtítulos)
 
 1. Antes de producir, revisa en Buffer si ya hay reels programados para esa semana. Si los hay, no hagas más.
-2. Escribe un guion `.json` por reel en `AAAA-MM-DD/reels/` (modelos en `2026-12-07/reels/`). Escenas: `gancho`, `texto` y `cierre`. Líneas cortas, una idea por escena, entre 5 y 6 escenas.
-3. Dibuja las muestras y MÍRALAS antes de generar el video: `python3 reel.py ../AAAA-MM-DD/reels/01-tema.json /tmp/muestras --muestras` (desde `herramientas`). Corrige las líneas que se partan mal.
-4. Genera el video: `python3 reel.py ../AAAA-MM-DD/reels/01-tema.json ../AAAA-MM-DD/reels/01-tema.mp4`
-5. Commit y push. En Buffer se programa con un `asset` de tipo `video` (dirección de raw.githubusercontent.com fijada al commit) y `metadata.instagram` con `type: reel` y `shouldShareToFeed: true`.
+2. Escribe el guion: 7 a 9 frases cortas, 40 a 60 segundos en total. Verifica cada dato.
+3. Genera la voz con el Actor de Apify `speakvela/elevenlabs-text-to-speech`: la primera frase en `text` y las demás en `texts`, con `voiceId: "T7QGPtToiqH4S8VlIkMJ"`, `modelId: "eleven_multilingual_v2"`, `language: "es"` y `speed: 1.05`. En el texto para la voz, las cifras van en letras ("ciento sesenta mil millones", "noventa y nueve por ciento"). Lee el dataset del run: cada frase trae `audioUrl` y `durationSec`.
+4. Escribe `AAAA-MM-DD/reels-voz/NN-tema.json` (modelo: `2026-11-30/reels-voz/01-buffett.json`): una escena por frase con `texto` (subtítulo, con cifras en números), `audio`, `segundos`, y opcionalmente `dato` (cifra grande en dorado) y `resalta`.
+5. Dibuja las muestras y MÍRALAS: `python3 reel_voz.py ../AAAA-MM-DD/reels-voz/NN-tema.json /tmp/muestras --muestras` (desde `herramientas`).
+6. Haz commit y push del `.json`. GitHub monta el video con la voz en uno o dos minutos y crea un commit "Reels con voz generados" con el `.mp4` al lado del guion. Espera ese commit con `git fetch` y `git pull` (la terminal no puede descargar los audios, por eso el montaje corre en GitHub).
+7. Comprueba que el `.mp4` tiene audio y la duración esperada. En Buffer se programa con un `asset` de tipo `video` (dirección de raw.githubusercontent.com fijada al commit que contiene el `.mp4`) y `metadata.instagram` con `type: reel` y `shouldShareToFeed: true`.
+
+La voz actual es una voz latina de biblioteca. Si el dueño decide usar su propia voz clonada, solo cambia el `voiceId`. `herramientas/reel.py` (texto animado sin voz) queda solo como respaldo para pruebas de imagen.

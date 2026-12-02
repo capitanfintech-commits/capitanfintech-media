@@ -1,7 +1,0 @@
-[
-  {"tipo": "gancho", "lineas": ["Solo habrá", "21 millones", "de bitcoins.", "Nunca más."], "resalta": [1], "segundos": 3.6},
-  {"tipo": "texto", "titulo": "Hoy", "lineas": ["Ya existen más de 20 millones.", "Queda menos del 5% por emitirse."], "resalta": [1], "segundos": 4.4},
-  {"tipo": "texto", "titulo": "Por eso", "lineas": ["Muchos lo comparan con el oro:", "nadie puede imprimir más."], "resalta": [1], "segundos": 4.2},
-  {"tipo": "texto", "titulo": "Ojo", "lineas": ["Escaso no significa seguro.", "Su precio sube y baja con fuerza."], "resalta": [], "segundos": 4.2},
-  {"tipo": "cierre", "lineas": ["¿Lo sabías?"], "accion": "Comenta SÍ o NO", "segundos": 3.4}
-]
