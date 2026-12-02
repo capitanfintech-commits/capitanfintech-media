@@ -1,0 +1,9 @@
+[
+  {"tipo": "portada", "antetitulo": "Seguridad", "titulo": "5 errores que te pueden costar tus cripto", "tam": 88, "sub": "Casi todos se evitan en cinco minutos."},
+  {"tipo": "texto", "titulo": "1. Guardar tu frase semilla en una foto", "cuerpo": "Si alguien entra a tu galería o a tu nube, entra a tu dinero.", "nota": "Escríbela en papel y guárdala fuera de línea."},
+  {"tipo": "texto", "titulo": "2. Dejar todo en un exchange", "cuerpo": "Si la plataforma falla, la hackean o congela los retiros, tu dinero queda atrapado.", "nota": "Lo que no vas a mover pronto, mejor en una billetera que controles tú."},
+  {"tipo": "texto", "titulo": "3. Creerle al «soporte» que te escribe primero", "cuerpo": "Ningún soporte real te contacta por mensaje directo para pedirte claves o que abras un enlace.", "nota": "Si te escriben ellos, desconfía."},
+  {"tipo": "texto", "titulo": "4. No activar la verificación en dos pasos", "cuerpo": "Con solo tu contraseña, cualquiera que la consiga puede entrar a tu cuenta.", "nota": "Actívala con una aplicación de autenticación."},
+  {"tipo": "texto", "titulo": "5. Enviar sin revisar la red y la dirección", "cuerpo": "Un envío por la red equivocada o a una dirección mal copiada casi nunca se recupera.", "nota": "Envía primero una cantidad pequeña de prueba."},
+  {"tipo": "cierre", "titulo": "¿Cuál has cometido?", "cuerpo": "Cuéntalo en los comentarios y envíale esto a quien lo necesite.", "accion": "SEGUIR @capitanfintech"}
+]

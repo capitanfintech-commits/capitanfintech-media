@@ -1,0 +1,24 @@
+{
+  "fecha": "1 de diciembre de 2026",
+  "cripto": [
+    {"nombre": "Bitcoin", "simbolo": "BTC", "precio": 59691, "cambio": -0.81},
+    {"nombre": "Ethereum", "simbolo": "ETH", "precio": 1661.49, "cambio": -1.61},
+    {"nombre": "BNB", "simbolo": "BNB", "precio": 566.5, "cambio": 0.92},
+    {"nombre": "XRP", "simbolo": "XRP", "precio": 0.944832, "cambio": -0.83},
+    {"nombre": "Solana", "simbolo": "SOL", "precio": 72.23, "cambio": -1.86}
+  ],
+  "magnificas": [
+    {"nombre": "Apple", "simbolo": "AAPL", "precio": 351.19, "cambio": -0.79},
+    {"nombre": "Microsoft", "simbolo": "MSFT", "precio": 475.46, "cambio": -2.41},
+    {"nombre": "Nvidia", "simbolo": "NVDA", "precio": 156.67, "cambio": 2.70},
+    {"nombre": "Alphabet", "simbolo": "GOOGL", "precio": 299.98, "cambio": 1.63},
+    {"nombre": "Amazon", "simbolo": "AMZN", "precio": 262.48, "cambio": 1.45},
+    {"nombre": "Meta", "simbolo": "META", "precio": 647.97, "cambio": 2.29},
+    {"nombre": "Tesla", "simbolo": "TSLA", "precio": 424.46, "cambio": 2.59}
+  ],
+  "indices": [
+    {"nombre": "S&P 500", "simbolo": "", "precio": 7404.20, "cambio": 0.81, "sin_dolar": true},
+    {"nombre": "Nasdaq", "simbolo": "", "precio": 24800.05, "cambio": 1.31, "sin_dolar": true},
+    {"nombre": "Dow Jones", "simbolo": "", "precio": 50935.33, "cambio": 0.22, "sin_dolar": true}
+  ]
+}

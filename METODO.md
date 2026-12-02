@@ -1,0 +1,120 @@
+# Método de contenido de Capitán Fintech
+
+Guía para preparar y programar cada semana el contenido de @capitanfintech en Instagram y X.
+
+## La marca
+
+- **Qué es:** dinero y tecnología explicados claro, para gente normal de Latinoamérica (sobre todo Venezuela, EE. UU. hispano y República Dominicana).
+- **Concepto:** el capitán es un líder que dirige una tropa, no un capitán de barco ni un astronauta. La comunidad se llama **Fintech Army** (`#FintechArmy`).
+- **Lema:** "Finanzas y tecnología sin enredos".
+- **Los cuatro pilares:**
+  1. **Cripto:** bitcoin, ethereum y stablecoins.
+  2. **Inteligencia artificial:** herramientas, novedades y cómo usarlas.
+  3. **Tecnología aplicada a las finanzas:** pagos, remesas, apps, nuevas formas de mover dinero.
+  4. **Mercados:** las grandes tecnológicas (las 7 magníficas), el S&P 500 y el Nasdaq.
+- **Hilo conductor:** cómo se gana dinero con todo esto. La cuenta abre mentes a las posibilidades y deja claro cuándo algo es riesgoso. Frase guía: "te enseño cómo funciona y cómo lo usa la gente para ganar dinero; no te digo qué comprar".
+  - Ganar dinero con IA y tecnología (habilidades, servicios, automatizar, cobrar en dólares desde Latinoamérica): se trata de lleno.
+  - Ganar dinero con cripto y bolsa: se explica cómo lo hace la gente, siempre con los riesgos al lado y sin promesas.
+- **A futuro:** la cuenta se monetizará con algún producto propio (guía, libro u otro). Cada publicación debe dejar la sensación de que aquí se aprende algo útil y sin humo.
+- **Colores:** azul marino `#031F37`, dorado `#D4A72C`, blanco `#F4F4F0`.
+- **Logo:** `herramientas/capitanfintech-perfil-simbolo.png` (galones dorados con flecha).
+
+## La voz
+
+- Español latino neutro, de tú, frases cortas, sin jerga técnica; si aparece un término, se explica en la misma frase.
+- Cada pieza abre con un gancho que le hable al lector de su dinero, no de la cuenta.
+- Ejemplos cotidianos (la arepa, el colchón, la remesa) antes que definiciones.
+- Tono seguro y directo, sin gritar ni exagerar. Sin emojis de cohete ni "to the moon".
+- Cada publicación termina con una pregunta o una invitación a comentar, guardar o compartir.
+
+## Reglas que no se rompen
+
+- **Nunca asesoría financiera:** no se recomienda comprar, vender ni dónde poner el dinero. Se explican opciones con ventajas y riesgos. Los carruseles y las descripciones sobre inversión llevan "Esto es educación, no asesoría financiera".
+- **Nada de promesas de ganancias** ni predicciones de precios.
+- **Datos:** no se inventan cifras. Los ejemplos numéricos se presentan como ejemplos. Cualquier dato actual (precios, leyes, noticias, quién ocupa un cargo) se verifica con una búsqueda antes de usarlo y, si no se puede verificar, no se usa.
+- **Sin personas reales** en citas inventadas ni en imágenes.
+- **Sin anuncios sobre la cuenta** ("volvimos", "nueva etapa"): se arranca directo con el tema.
+- No se repite un tema ya publicado; revisa las carpetas de semanas anteriores.
+- Los temas en inglés se usan como fuente de formatos y ganchos, no de temas: nada de asuntos que solo existen en EE. UU. (planes de retiro, puntaje de crédito, impuestos de allá).
+- **Privacidad del dueño, sin excepciones:** nunca se publica ni se escribe en este repositorio nada personal de quien está detrás de la cuenta: nombre, apellidos, foto, voz, ubicación, correo, teléfono ni cuentas personales. La cuenta habla siempre como Capitán Fintech. Tampoco se publica nada con su voz o su imagen sin su aprobación expresa.
+
+## La semana tipo
+
+Todo se publica a las 12:30 p. m. hora de Caracas (UTC-4). El plan gratuito de Buffer admite 10 publicaciones programadas a la vez: 6 de X y 4 de Instagram.
+
+| Día | X | Instagram |
+|---|---|---|
+| Lunes | Gancho del tema de la semana | Carrusel 1 (el tema más amplio y cercano) |
+| Martes | Un concepto en una frase | |
+| Miércoles | Hilo de 4 o 5 partes | Carrusel 2 |
+| Jueves | Pregunta a la audiencia | |
+| Viernes | Lista práctica (errores, pasos, señales) | Carrusel 3 |
+| Sábado | Opinión propia de la marca | |
+| Domingo | | Carrusel 4 (cierra el tema de la semana) |
+
+La semana tiene un hilo conductor: los cuatro carruseles y los posts de X se apoyan entre sí.
+
+- **X:** máximo 280 caracteres por post, sin enlaces, un solo hashtag (`#FintechArmy`) como mucho.
+- **Instagram:** carruseles de 6 o 7 láminas. Descripción con gancho, resumen, pregunta y 5 hashtags.
+
+## Cómo se hacen los carruseles
+
+1. Crea la carpeta de la semana con la fecha del lunes: `AAAA-MM-DD/`.
+2. Escribe un `.json` por carrusel (`01-tema.json`, `02-tema.json`...). Usa como modelo los de `2026-11-30/`.
+   - Lámina 1: `portada` (con `antetitulo`, `titulo`, `sub` y `tam` entre 88 y 104; títulos de hasta 6 palabras).
+   - Láminas centrales: `texto` (`titulo`, `cuerpo`, `nota` opcional en dorado) o `lista` (`titulo`, `items`; con `"marca": "x"` para advertencias). Poco texto por lámina.
+   - Última lámina: `cierre` (`titulo`, `cuerpo`, `accion`).
+   - La fuente no tiene flechas ni símbolos especiales: no uses `→`, `✕` ni emojis dentro de las láminas.
+3. Genera las imágenes: `python3 herramientas/carrusel.py AAAA-MM-DD/01-tema.json AAAA-MM-DD/01-tema`
+4. **Mira las imágenes generadas** antes de seguir: que ningún texto se corte, se salga o quede partido de forma rara (por ejemplo "EE. / UU."). Corrige el `.json` y vuelve a generar.
+5. Haz commit y push a `main`. Anota el identificador del commit.
+
+## Cómo se programa en Buffer
+
+- Organización: "My organization" (`6b088695bae09570889e74b8`).
+- Canal de X: `6b088b9a8541f09ecbb513b1`. Canal de Instagram: `6b0889758541f09ecbb50187`. Si alguno falla, vuelve a listarlos.
+- Crea las publicaciones **una por una**, no en paralelo, con `mode: customScheduled`, `schedulingType: automatic` y `dueAt` con el desfase `-04:00`.
+- Hilos de X: el texto exterior es igual al primer elemento de `metadata.twitter.thread`, que lleva todos los elementos.
+- Instagram: `metadata.instagram` con `type: post` y `shouldShareToFeed: true`. Cada imagen va en `assets` con su texto alternativo y esta dirección, fijada al commit:
+  `https://raw.githubusercontent.com/capitanfintech-commits/capitanfintech-media/<commit>/<semana>/<carrusel>/<NN>.png`
+- Antes de programar, comprueba que no queden publicaciones pendientes de la semana anterior que choquen con el límite de 10.
+
+## Qué mirar de la semana anterior
+
+Con las métricas de Buffer, identifica la publicación con mejor y peor respuesta en cada red y úsalo para elegir temas y ganchos: más de lo que generó comentarios y guardados, menos de lo que pasó sin respuesta.
+
+## El parte del Capitán (diario)
+
+Tres historias de Instagram con precios, publicadas solas cada día después del cierre de la bolsa de Nueva York. Sábados, domingos y festivos de bolsa, solo la de cripto.
+
+1. **Cripto:** las 5 mayores por capitalización sin contar stablecoins ni dólares tokenizados, con precio y cambio de 24 horas.
+2. **Las 7 magníficas:** Apple, Microsoft, Nvidia, Alphabet, Amazon, Meta y Tesla, con cierre y cambio del día.
+3. **Índices:** S&P 500, Nasdaq y Dow Jones, con cierre y cambio del día.
+
+### Datos
+
+Se leen con la herramienta de Apify `apify--web-fetch` (formato `text`), porque la terminal no tiene salida a internet:
+
+- Cripto: `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=12&page=1&price_change_percentage=24h` — usa `current_price` y `price_change_percentage_24h`.
+- Bolsa: `https://query1.finance.yahoo.com/v7/finance/spark?symbols=AAPL,MSFT,NVDA,GOOGL,AMZN,META,TSLA,%5EGSPC,%5EIXIC,%5EDJI&range=5d&interval=1d` — de cada símbolo usa la lista `close`: el último valor es el cierre y el cambio es `(último / penúltimo - 1) * 100`. Comprueba con `regularMarketTime` o `timestamp` que el último dato es de hoy; si no lo es, la bolsa no abrió y no se generan esas dos historias.
+
+Reglas de exactitud: nunca se publica un precio inventado, estimado o sacado de una búsqueda general. Si una fuente falla o un dato se ve absurdo (cambio de más de 25% en un día en una acción grande, precio en cero), no se publica esa historia y se avisa en el resumen.
+
+### Generar y publicar
+
+1. Escribe `partes/AAAA-MM-DD/datos.json` (modelo en `partes/2026-12-01/datos.json`; los índices llevan `"sin_dolar": true`).
+2. Genera desde la carpeta `herramientas`: `python3 parte.py ../partes/AAAA-MM-DD/datos.json ../partes/AAAA-MM-DD`
+3. Mira las imágenes y compara tres cifras al azar con los datos de origen.
+4. Commit y push a `main`. Publica cada imagen en Buffer como historia de Instagram, una por una y en orden: `mode: shareNow`, `metadata.instagram` con `type: story` y `shouldShareToFeed: false`, y la imagen por su dirección fijada al commit.
+
+## Noticias de última hora
+
+En la misma pasada diaria se revisan las noticias del día en finanzas, cripto, IA y grandes tecnológicas. Solo cuenta como noticia grande algo que la audiencia vaya a comentar: muerte o salida de una figura mayor, caída o subida histórica, quiebra o hackeo importante, ley o decisión que cambie las reglas, lanzamiento mayor de IA.
+
+- Se verifica con al menos dos fuentes serias e independientes, o con la fuente primaria.
+- Se preparan las piezas (historia y post de X) sin foto de personas ni citas textuales.
+- **No se publican solas:** se dejan listas en el resumen y el dueño de la cuenta decide.
+
+## Reels
+
+Los reels son la prioridad para despertar la cuenta: el primer carrusel alcanzó a 27 personas con 35 mil seguidores, mientras los reels antiguos tenían entre 800 y 5.500 vistas. Por ahora son de texto animado sin voz. Cada semana se mide su alcance contra los carruseles.

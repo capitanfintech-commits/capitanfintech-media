@@ -1,0 +1,8 @@
+[
+  {"tipo": "portada", "antetitulo": "Inflación", "titulo": "Tus ahorros se están encogiendo", "tam": 92, "sub": "Y no has gastado un centavo. Te lo explico con una arepa."},
+  {"tipo": "texto", "titulo": "Hoy", "cuerpo": "Tienes 10 dólares guardados.\n\nUna arepa cuesta 1 dólar.", "nota": "Te alcanza para 10 arepas."},
+  {"tipo": "texto", "titulo": "Un año después", "cuerpo": "Los precios subieron 25%. La arepa ahora cuesta 1,25.\n\nTus mismos 10 dólares compran 8 arepas.", "nota": "No perdiste billetes. Perdiste 2 arepas."},
+  {"tipo": "texto", "titulo": "Eso es la inflación", "cuerpo": "Los precios suben y tu dinero compra menos.\n\nMientras más tiempo pasa guardado sin moverse, más poder de compra pierde.", "nota": "El ejemplo es ilustrativo: el ritmo cambia según el país y la moneda."},
+  {"tipo": "lista", "titulo": "Qué puedes hacer", "items": ["Saber en qué moneda ahorras y cuánto valor pierde cada año", "No dejar todo en efectivo durante años", "Aprender las opciones antes de mover tu dinero"]},
+  {"tipo": "cierre", "titulo": "¿En qué guardas tus ahorros?", "cuerpo": "Cuéntame en los comentarios. Esta semana explico las opciones, con sus riesgos.", "accion": "SEGUIR @capitanfintech"}
+]

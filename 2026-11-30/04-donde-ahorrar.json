@@ -1,0 +1,9 @@
+[
+  {"tipo": "portada", "antetitulo": "Ahorro", "titulo": "Banco, efectivo, stablecoins o bitcoin", "tam": 88, "sub": "Ventajas y riesgos de cada uno, sin recomendarte ninguno."},
+  {"tipo": "texto", "titulo": "En el banco", "cuerpo": "A favor: es fácil de usar y, según el país, tiene seguro de depósitos.\n\nEn contra: en moneda local pierde con la inflación, y dependes de las reglas del banco y del país."},
+  {"tipo": "texto", "titulo": "Dólares en efectivo", "cuerpo": "A favor: lo controlas tú y no depende de internet ni de un banco.\n\nEn contra: te lo pueden robar, se deteriora y el dólar también pierde valor con el tiempo."},
+  {"tipo": "texto", "titulo": "Stablecoins", "cuerpo": "A favor: son dólares digitales que mueves en minutos desde el teléfono.\n\nEn contra: dependes del emisor y de cuidar bien tus claves."},
+  {"tipo": "texto", "titulo": "Bitcoin", "cuerpo": "A favor: nadie lo controla ni puede emitir más del límite fijado.\n\nEn contra: su precio sube y baja con fuerza. Tu ahorro puede caer mucho en poco tiempo."},
+  {"tipo": "texto", "titulo": "No hay opción perfecta", "cuerpo": "Cada una te protege de un riesgo y te expone a otro.\n\nPor eso mucha gente reparte sus ahorros en lugar de ponerlos todos en un solo sitio.", "nota": "Esto es educación, no asesoría financiera."},
+  {"tipo": "cierre", "titulo": "¿Cuál usas tú?", "cuerpo": "Cuéntame en los comentarios y dime qué tema quieres para la próxima semana.", "accion": "SEGUIR @capitanfintech"}
+]

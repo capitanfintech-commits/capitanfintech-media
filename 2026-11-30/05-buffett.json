@@ -1,0 +1,9 @@
+[
+  {"tipo": "portada", "antetitulo": "Warren Buffett 1930–2026", "titulo": "3 lecciones que nos deja el Oráculo de Omaha", "tam": 84, "sub": "Ideas simples de uno de los inversores más respetados del mundo."},
+  {"tipo": "texto", "titulo": "Quién fue", "cuerpo": "Tomó el control de Berkshire Hathaway en 1965 y la dirigió durante seis décadas.\n\nMurió el 1 de diciembre de 2026, a los 96 años."},
+  {"tipo": "texto", "titulo": "1. La paciencia paga", "cuerpo": "Defendía comprar buenos negocios y mantenerlos durante años, sin correr detrás de la moda del momento.", "nota": "Su estrategia se conoce como comprar y mantener."},
+  {"tipo": "texto", "titulo": "2. Invierte solo en lo que entiendes", "cuerpo": "Evitaba los negocios que no podía explicar. Si no sabes cómo gana dinero algo, no sabes qué estás comprando.", "nota": "Lo llamaba su círculo de competencia."},
+  {"tipo": "texto", "titulo": "3. Vive por debajo de tus posibilidades", "cuerpo": "Fue uno de los hombres más ricos del mundo y nunca dejó la casa modesta que compró de joven en Omaha.", "nota": "Y prometió donar el 99% de su fortuna."},
+  {"tipo": "texto", "titulo": "Lo que significa para ti", "cuerpo": "No necesitas millones para aplicar estas ideas: paciencia, entender antes de comprar y gastar menos de lo que ganas.", "nota": "Esto es educación, no asesoría financiera."},
+  {"tipo": "cierre", "titulo": "¿Con cuál te quedas?", "cuerpo": "Cuéntame en los comentarios cuál de las tres lecciones aplicas o quieres aplicar.", "accion": "SEGUIR @capitanfintech"}
+]

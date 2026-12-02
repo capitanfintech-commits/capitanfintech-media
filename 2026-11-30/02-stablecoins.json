@@ -1,0 +1,8 @@
+[
+  {"tipo": "portada", "antetitulo": "Stablecoins", "titulo": "Dólares digitales desde tu teléfono", "tam": 88, "sub": "Qué son, para qué sirven y qué riesgos tienen."},
+  {"tipo": "texto", "titulo": "Qué es una stablecoin", "cuerpo": "Una criptomoneda diseñada para valer siempre lo mismo que otra cosa. Casi siempre, 1 dólar.", "nota": "No busca subir de precio. Busca no moverse."},
+  {"tipo": "texto", "titulo": "Cómo mantiene su valor", "cuerpo": "Las más usadas están respaldadas por reservas que guarda la empresa que las emite.\n\nPor cada moneda digital debería haber un dólar, o algo equivalente, guardado.", "nota": "La palabra clave es «debería»."},
+  {"tipo": "lista", "titulo": "Por qué se usan tanto en Latinoamérica", "items": ["Para protegerse de la inflación de la moneda local", "Para recibir remesas y pagos del exterior en minutos", "Porque basta un teléfono: no hace falta una cuenta bancaria en dólares"]},
+  {"tipo": "lista", "titulo": "Los riesgos que casi nadie cuenta", "marca": "x", "items": ["Dependes de que el emisor tenga de verdad las reservas", "Puede perder su paridad con el dólar. Ya ha pasado", "Si pierdes tus claves o te estafan, nadie te devuelve el dinero"]},
+  {"tipo": "cierre", "titulo": "Una herramienta, no un milagro", "cuerpo": "Sirve si entiendes quién la emite, dónde la guardas y qué puede salir mal.", "accion": "GUARDA ESTA PUBLICACIÓN"}
+]

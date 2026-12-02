@@ -1,0 +1,7 @@
+[
+  {"tipo": "portada", "antetitulo": "Capitán Fintech", "titulo": "Volvimos.", "tam": 150, "sub": "Y esta vez venimos con una misión clara."},
+  {"tipo": "texto", "titulo": "¿Qué es Capitán Fintech?", "cuerpo": "Un lugar para entender tu dinero en la era digital.\n\nFinanzas y tecnología explicadas claro, para gente normal, sin palabras raras.", "nota": "Una idea a la vez."},
+  {"tipo": "lista", "titulo": "Lo que vas a encontrar aquí", "items": ["Cripto y stablecoins, sin fanatismo", "Fintech: nuevas formas de pagar, ahorrar y enviar dinero", "Inteligencia artificial aplicada a tu bolsillo", "Seguridad: cómo no perder lo que tienes"]},
+  {"tipo": "lista", "titulo": "Lo que NO vas a encontrar", "marca": "x", "items": ["Promesas de hacerte rico", "Señales de qué comprar o vender", "Asesoría financiera personal"]},
+  {"tipo": "cierre", "titulo": "Únete al Fintech Army", "cuerpo": "Sigue la cuenta y cuéntame en los comentarios: ¿qué tema quieres que explique primero?", "accion": "SEGUIR @capitanfintech"}
+]
