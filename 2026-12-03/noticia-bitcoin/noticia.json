@@ -1,0 +1,48 @@
+[
+  {
+    "archivo": "1-que-paso.png",
+    "etiqueta": "NOTICIA DEL DÍA",
+    "titulo": "Por qué cayó bitcoin",
+    "dato": "-10%",
+    "pie_dato": "en un día. Tocó los $51.000, mínimo desde agosto de 2024.",
+    "puntos": [
+      [
+        "El aviso",
+        "El miércoles, agencias de seguridad de EE. UU. pidieron acelerar el cambio a un cifrado resistente a computadoras cuánticas."
+      ],
+      [
+        "El miedo",
+        "Bitcoin protege sus claves con el tipo de cifrado que una computadora cuántica podría romper algún día."
+      ],
+      [
+        "El efecto dominó",
+        "Al caer el precio, se cerraron a la fuerza apuestas hechas con dinero prestado. Eso hundió más el precio."
+      ]
+    ],
+    "fuente": "Fuentes: CNBC, CoinDesk, Bitcoin Magazine. 3 de diciembre de 2026."
+  },
+  {
+    "archivo": "2-que-dijeron.png",
+    "etiqueta": "NOTICIA DEL DÍA",
+    "titulo": "Lo que casi nadie leyó",
+    "puntos": [
+      [
+        "No es inmediato",
+        "Las mismas agencias dijeron que estos avances no son una amenaza inmediata ni generalizada."
+      ],
+      [
+        "No nombraron a bitcoin",
+        "El aviso iba dirigido a sistemas de gobierno y defensa."
+      ],
+      [
+        "Nadie lo ha roto",
+        "No hay prueba de que el cifrado de bitcoin haya sido vulnerado. La máquina capaz de hacerlo aún no existe."
+      ],
+      [
+        "Pero el riesgo es real",
+        "Es un riesgo de años, no de hoy. Bitcoin tendrá que actualizarse, y eso toma tiempo."
+      ]
+    ],
+    "fuente": "Fuentes: comunicado conjunto de NSA, CISA y ONCD (2 de diciembre de 2026); CoinDesk."
+  }
+]
