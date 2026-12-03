@@ -129,9 +129,15 @@ def render(guion, salida, mudo=False, muestras=False):
     if not mudo and not muestras:
         for i, e in enumerate(escenas, 1):
             mp3 = os.path.join(tmp, f"a{i:02d}.mp3")
-            req = urllib.request.Request(e["audio"], headers={"User-Agent": "capitanfintech-reels"})
-            with urllib.request.urlopen(req, timeout=60) as r, open(mp3, "wb") as fh:
-                fh.write(r.read())
+            if e.get("audio"):
+                req = urllib.request.Request(e["audio"], headers={"User-Agent": "capitanfintech-reels"})
+                with urllib.request.urlopen(req, timeout=60) as r, open(mp3, "wb") as fh:
+                    fh.write(r.read())
+            else:
+                # Sin "audio": la voz se genera aquí con edge-tts a partir de "voz" (o de "texto").
+                subprocess.run(["edge-tts", "--voice", guion.get("voz_id", "es-MX-JorgeNeural"),
+                                "--rate=" + guion.get("voz_ritmo", "+10%"),
+                                "--text", e.get("voz") or e["texto"], "--write-media", mp3], check=True)
             e["segundos"] = duracion(mp3)
     total = sum(e["segundos"] + PAUSA for e in escenas)
     if muestras:

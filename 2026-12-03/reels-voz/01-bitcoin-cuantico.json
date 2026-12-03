@@ -3,84 +3,86 @@
   "escenas": [
     {
       "texto": "Bitcoin perdió más de 10% en un día por una computadora que todavía no existe.",
-      "audio": "https://api.apify.com/v2/key-value-stores/CwVWLBkn31cg6XwUK/records/audio-001.mp3",
       "segundos": 5.688,
       "dato": "-10%",
       "tam_dato": 200,
       "resalta": [
         "más de 10%",
         "todavía no existe"
-      ]
+      ],
+      "voz": "Bitcoin perdió más de diez por ciento en un día, por una computadora que todavía no existe."
     },
     {
       "texto": "Este jueves llegó a tocar los 51 mil dólares, su precio más bajo desde agosto de 2024.",
-      "audio": "https://api.apify.com/v2/key-value-stores/CwVWLBkn31cg6XwUK/records/audio-002.mp3",
       "segundos": 6.432,
       "dato": "$51.000",
       "tam_dato": 170,
       "resalta": [
         "51 mil dólares"
-      ]
+      ],
+      "voz": "Este jueves llegó a tocar los cincuenta y un mil dólares, su precio más bajo desde agosto de dos mil veinticuatro."
     },
     {
       "texto": "¿Qué pasó? El miércoles, la agencia de seguridad de Estados Unidos pidió acelerar el cambio a un cifrado más fuerte.",
-      "audio": "https://api.apify.com/v2/key-value-stores/CwVWLBkn31cg6XwUK/records/audio-003.mp3",
       "segundos": 7.704,
       "resalta": [
         "¿Qué pasó?",
         "cifrado más fuerte"
-      ]
+      ],
+      "voz": "¿Qué pasó? El miércoles, la agencia de seguridad de Estados Unidos pidió acelerar el cambio a un cifrado más fuerte."
     },
     {
       "texto": "El motivo: avances de inteligencia artificial y la computación cuántica, que algún día podría romper las claves que protegen a bitcoin.",
-      "audio": "https://api.apify.com/v2/key-value-stores/CwVWLBkn31cg6XwUK/records/audio-004.mp3",
       "segundos": 7.992,
       "resalta": [
         "computación cuántica",
         "algún día"
-      ]
+      ],
+      "voz": "El motivo: avances de inteligencia artificial y la computación cuántica, que algún día podría romper las claves que protegen a bitcoin."
     },
     {
       "texto": "Pero ojo con lo que casi nadie leyó: las mismas agencias dijeron que no es una amenaza inmediata.",
-      "audio": "https://api.apify.com/v2/key-value-stores/CwVWLBkn31cg6XwUK/records/audio-005.mp3",
       "segundos": 5.904,
       "resalta": [
         "no es una amenaza inmediata"
-      ]
+      ],
+      "voz": "Pero ojo con lo que casi nadie leyó: las mismas agencias dijeron que no es una amenaza inmediata."
     },
     {
       "texto": "Nadie ha demostrado que bitcoin esté roto. Y la máquina capaz de hacerlo todavía no existe.",
-      "audio": "https://api.apify.com/v2/key-value-stores/CwVWLBkn31cg6XwUK/records/audio-006.mp3",
       "segundos": 6.528,
       "resalta": [
         "Nadie ha demostrado",
         "todavía no existe"
-      ]
+      ],
+      "voz": "Nadie ha demostrado que bitcoin esté roto. Y la máquina capaz de hacerlo, todavía no existe."
     },
     {
       "texto": "Entonces, ¿por qué cayó tanto? Por miedo, y por apuestas con dinero prestado que se cerraron a la fuerza.",
-      "audio": "https://api.apify.com/v2/key-value-stores/CwVWLBkn31cg6XwUK/records/audio-007.mp3",
       "segundos": 7.104,
       "resalta": [
         "Por miedo",
         "dinero prestado"
-      ]
+      ],
+      "voz": "Entonces, ¿por qué cayó tanto? Por miedo, y por apuestas con dinero prestado que se cerraron a la fuerza."
     },
     {
       "texto": "El riesgo es real, pero es de años, no de hoy. Y bitcoin tendrá que actualizarse a tiempo.",
-      "audio": "https://api.apify.com/v2/key-value-stores/CwVWLBkn31cg6XwUK/records/audio-008.mp3",
       "segundos": 6.696,
       "resalta": [
         "de años, no de hoy"
-      ]
+      ],
+      "voz": "El riesgo es real, pero es de años, no de hoy. Y bitcoin tendrá que actualizarse a tiempo."
     },
     {
       "texto": "Sígueme, que aquí te explico las noticias sin pánico y sin humo.",
-      "audio": "https://api.apify.com/v2/key-value-stores/CwVWLBkn31cg6XwUK/records/audio-009.mp3",
       "segundos": 4.32,
       "resalta": [
         "sin pánico y sin humo"
-      ]
+      ],
+      "voz": "Sígueme, que aquí te explico las noticias sin pánico y sin humo."
     }
-  ]
+  ],
+  "voz_id": "es-MX-JorgeNeural",
+  "voz_ritmo": "+10%"
 }
