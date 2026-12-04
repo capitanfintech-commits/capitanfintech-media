@@ -1,0 +1,24 @@
+[
+  {
+    "archivo": "1-viernes-rojo.png",
+    "etiqueta": "NOTICIA DEL DÍA",
+    "titulo": "Bitcoin perdió los $50.000",
+    "dato": "-10,4%",
+    "pie_dato": "en 24 horas. Primera vez por debajo de $50.000 desde 2024.",
+    "puntos": [
+      [
+        "Bitcoin",
+        "Llegó a tocar los $47.626. Sigue el miedo a que algún día se pueda romper su cifrado."
+      ],
+      [
+        "Nvidia cayó 7,8%",
+        "Según un reporte de Semafor, la empresa retrasaría la entrega de su informe trimestral al regulador."
+      ],
+      [
+        "La bolsa también",
+        "El Nasdaq bajó 2,4% y el S&P 500, 1,5%. Además, EE. UU. perdió 6.000 empleos en noviembre; se esperaba que sumara 86.000."
+      ]
+    ],
+    "fuente": "Fuentes: CoinGecko, Yahoo Finance, CNBC, CoinDesk. 4 de diciembre de 2026."
+  }
+]
