@@ -83,9 +83,9 @@ La semana tiene un hilo conductor: los carruseles, los reels y los posts de X se
 
 Con las métricas de Buffer, identifica la publicación con mejor y peor respuesta en cada red y úsalo para elegir temas y ganchos: más de lo que generó comentarios y guardados, menos de lo que pasó sin respuesta.
 
-## El parte del Capitán (diario)
+## El parte del Capitán (lunes a viernes)
 
-Tres historias de Instagram con precios, publicadas solas cada día después del cierre de la bolsa de Nueva York. Sábados, domingos y festivos de bolsa, solo la de cripto.
+Tres historias de Instagram con precios, publicadas solas de lunes a viernes después del cierre de la bolsa de Nueva York. **Sábados y domingos NO se publica el parte ni se consultan precios** (decisión del dueño, 4 de diciembre de 2026): esos días la tarea diaria solo vigila las noticias. En festivos de bolsa entre semana, solo la historia de cripto.
 
 1. **Cripto:** las 5 mayores por capitalización sin contar stablecoins ni dólares tokenizados, con precio y cambio de 24 horas.
 2. **Las 7 magníficas:** Apple, Microsoft, Nvidia, Alphabet, Amazon, Meta y Tesla, con cierre y cambio del día.
