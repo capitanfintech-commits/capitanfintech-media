@@ -113,7 +113,9 @@ En la misma pasada diaria se revisan las noticias del día en finanzas, cripto, 
 
 - Se verifica con al menos dos fuentes serias e independientes, o con la fuente primaria.
 - Se preparan las piezas (historia y post de X) sin foto de personas ni citas textuales.
-- **No se publican solas:** se dejan listas en el resumen y el dueño de la cuenta decide.
+- **Se publican solas** (decisión del dueño, 4 de diciembre de 2026): primero la historia en Instagram y después el post en X, al momento. Como mucho una noticia por día, y no se repite una ya publicada salvo que traiga un hecho nuevo e importante.
+- Lo que venga de un reporte de prensa con fuentes anónimas se redacta como reporte ("según..."), no como hecho.
+- **Se quedan esperando la aprobación del dueño** (listas en el resumen, con la pregunta "¿publico?") si no se llega a las dos fuentes, si el hecho central es un rumor o depende solo de fuentes anónimas, si trata de la muerte, la salud o acusaciones contra una persona, si las fuentes se contradicen o si hay cualquier duda sobre un dato.
 
 ## Reels
 
