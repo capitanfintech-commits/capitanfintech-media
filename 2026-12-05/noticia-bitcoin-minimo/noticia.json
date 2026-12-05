@@ -1,0 +1,24 @@
+[
+  {
+    "archivo": "1-bitcoin-minimo.png",
+    "etiqueta": "NOTICIA DEL DÍA",
+    "titulo": "Bitcoin rozó los $42.000",
+    "dato": "-13%",
+    "pie_dato": "en unos 35 minutos, el viernes en la noche. Su precio más bajo desde enero de 2024.",
+    "puntos": [
+      [
+        "Qué pasó",
+        "Pasadas las 6 p. m. de Nueva York, bitcoin cayó de unos $48.100 hasta cerca de $42.000. Después volvió a la zona de $44.000 a $45.000."
+      ],
+      [
+        "El efecto dominó",
+        "En una hora se cerraron a la fuerza apuestas con dinero prestado por más de $2.000 millones, según Bitcoin Magazine. Cada cierre empujó el precio más abajo."
+      ],
+      [
+        "Sin detonante claro, y una semana dura",
+        "No se identificó una noticia concreta detrás del desplome. No hay prueba pública de que el cifrado de bitcoin esté roto. En siete días ha perdido más de 25%."
+      ]
+    ],
+    "fuente": "Fuentes: Bitcoin Magazine, The National (datos de Coinbase). 5 de diciembre de 2026."
+  }
+]
