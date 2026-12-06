@@ -1,0 +1,26 @@
+[
+  {
+    "archivo": "1-ia-cifrado.png",
+    "etiqueta": "NOTICIA DEL DÍA",
+    "titulo": "La IA halló fallas en el cifrado",
+    "puntos": [
+      [
+        "Qué se confirmó",
+        "OpenAI y Anthropic dijeron el sábado que modelos de IA suyos, aún sin publicar, encontraron debilidades en la criptografía que protege internet. Cada una las halló por separado."
+      ],
+      [
+        "De ahí salió el aviso",
+        "Las dos empresas avisaron al gobierno de EE. UU. Ese hallazgo está detrás de la advertencia oficial del 2 de diciembre, la que asustó al mercado."
+      ],
+      [
+        "Lo que no dijeron",
+        "No dijeron qué sistemas están afectados ni nombraron a bitcoin. Según ellas, no hay amenaza inmediata para el público y el cifrado nuevo, llamado poscuántico, no está tocado."
+      ],
+      [
+        "Y bitcoin",
+        "Este domingo rebotó y volvió a superar los $46.000. Nueve de sus desarrolladores prometieron tener propuestas para reforzar su cifrado antes de fin de enero."
+      ]
+    ],
+    "fuente": "Fuentes: The Hacker News, TNW, Bitcoin Magazine, Ámbito. 6 de diciembre de 2026."
+  }
+]
