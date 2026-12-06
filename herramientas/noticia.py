@@ -65,9 +65,10 @@ def historia(h, n, total):
     s = symbol(64)
     im.paste(s, (M, 260))
     d.text((M + s.width + 20, 270), h.get("etiqueta", "NOTICIA DEL DÍA"), font=font("Bold", 34), fill=GOLD)
-    t = f"{n}/{total}"
-    f = font("Bold", 30)
-    d.text((W - M - d.textlength(t, font=f), 274), t, font=f, fill=MUTED)
+    if total > 1:
+        t = f"{n}/{total}"
+        f = font("Bold", 30)
+        d.text((W - M - d.textlength(t, font=f), 274), t, font=f, fill=MUTED)
 
     for tipo, datos, alto in bloques:
         if tipo == "titulo":
@@ -103,7 +104,7 @@ def historia(h, n, total):
     for l in lineas(d, h.get("fuente", ""), ff, W - 2 * M):
         d.text((M, yf), l, font=ff, fill=MUTED)
         yf += 36
-    d.text((M, yf + 6), "Educación, no asesoría financiera.  @capitanfintech", font=font("Medium", 26), fill=GOLD)
+    d.text((M, yf + 6), h.get("pie", "Educación, no asesoría financiera.  @capitanfintech"), font=font("Medium", 26), fill=GOLD)
     return im
 
 
