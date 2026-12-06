@@ -1,0 +1,75 @@
+{
+  "etiqueta": "YOUTUBE Y LA MÚSICA CON IA",
+  "escenas": [
+    {
+      "texto": "YouTube les quitó una parte del pago a las canciones hechas 100% con inteligencia artificial.",
+      "voz": "YouTube les quitó una parte del pago a las canciones hechas cien por ciento con inteligencia artificial.",
+      "dato": "100% IA",
+      "tam_dato": 170,
+      "resalta": [
+        "100%",
+        "les quitó"
+      ],
+      "segundos": 6.71
+    },
+    {
+      "texto": "Lo anunció el 4 de diciembre: esas canciones ya no cobran de las suscripciones de YouTube Premium y YouTube Music.",
+      "voz": "Lo anunció el cuatro de diciembre: esas canciones ya no cobran de las suscripciones de YouTube Premium y YouTube Music.",
+      "resalta": [
+        "ya no cobran"
+      ],
+      "segundos": 7.68
+    },
+    {
+      "texto": "Pueden seguir en la plataforma y ganar por anuncios. Pero el mensaje es claro.",
+      "resalta": [
+        "el mensaje es claro."
+      ],
+      "voz": "Pueden seguir en la plataforma y ganar por anuncios. Pero el mensaje es claro.",
+      "segundos": 5.03
+    },
+    {
+      "texto": "Apretar un botón y que la máquina haga todo vale cada vez menos.",
+      "resalta": [
+        "vale cada vez menos."
+      ],
+      "voz": "Apretar un botón y que la máquina haga todo vale cada vez menos.",
+      "segundos": 4.13
+    },
+    {
+      "texto": "Y ojo: las canciones hechas con ayuda parcial de IA no pierden ese pago.",
+      "voz": "Y ojo: las canciones hechas con ayuda parcial de inteligencia artificial no pierden ese pago.",
+      "resalta": [
+        "ayuda parcial",
+        "no pierden ese pago."
+      ],
+      "segundos": 6.0
+    },
+    {
+      "texto": "Esa es la diferencia que le importa a tu bolsillo: usar la IA como herramienta, no como reemplazo.",
+      "voz": "Esa es la diferencia que le importa a tu bolsillo: usar la inteligencia artificial como herramienta, no como reemplazo.",
+      "resalta": [
+        "como herramienta,"
+      ],
+      "segundos": 7.68
+    },
+    {
+      "texto": "Quien gana dinero con IA pone algo propio: su criterio, su oficio, su cliente.",
+      "voz": "Quien gana dinero con inteligencia artificial pone algo propio: su criterio, su oficio, su cliente.",
+      "resalta": [
+        "algo propio:"
+      ],
+      "segundos": 6.39
+    },
+    {
+      "texto": "¿Tú la usas como herramienta o le dejas todo? Coméntalo y sígueme.",
+      "resalta": [
+        "Coméntalo y sígueme."
+      ],
+      "voz": "¿Tú la usas como herramienta o le dejas todo? Coméntalo y sígueme.",
+      "segundos": 4.26
+    }
+  ],
+  "voz_id": "es-MX-JorgeNeural",
+  "voz_ritmo": "+10%"
+}

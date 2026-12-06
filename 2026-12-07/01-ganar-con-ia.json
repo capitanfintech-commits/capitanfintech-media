@@ -1,0 +1,49 @@
+[
+  {
+    "tipo": "portada",
+    "antetitulo": "Ganar dinero con IA",
+    "titulo": "La IA no te paga. Un cliente sí.",
+    "tam": 96,
+    "sub": "4 formas en que la gente ya gana dinero con inteligencia artificial, sin humo."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "1. Ofrecer un servicio",
+    "cuerpo": "Textos, traducciones, diseño, edición de video, atención al cliente.\n\nCon IA, una persona entrega en horas lo que antes le tomaba días.",
+    "nota": "El cliente paga por el resultado, no por la herramienta."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "2. Automatizar negocios",
+    "cuerpo": "Muchos negocios pequeños pierden horas respondiendo mensajes, haciendo facturas o llenando hojas de cálculo.\n\nHay gente que cobra por dejarles eso funcionando solo.",
+    "nota": "Exige aprender y practicar. No sale en una tarde."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "3. Vender algo propio",
+    "cuerpo": "Guías, plantillas, cursos cortos, aplicaciones sencillas.\n\nLa IA ayuda a crearlos más rápido.",
+    "nota": "Lo difícil no es crearlo. Es que alguien quiera comprarlo."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "4. Valer más en tu trabajo",
+    "cuerpo": "Quien hace su trabajo mejor y más rápido con IA tiene con qué pedir un aumento o buscar un empleo mejor.",
+    "nota": "Es la forma menos vistosa. Y no necesitas clientes nuevos."
+  },
+  {
+    "tipo": "lista",
+    "titulo": "Lo que casi nadie te cuenta",
+    "marca": "x",
+    "items": [
+      "Ninguna da dinero rápido ni garantizado",
+      "Hay mucha competencia: lo fácil lo hace cualquiera",
+      "Quien te promete miles de dólares al mes sin esfuerzo te quiere vender un curso"
+    ]
+  },
+  {
+    "tipo": "cierre",
+    "titulo": "¿Cuál probarías tú?",
+    "cuerpo": "Coméntalo. El miércoles explico cómo se cobra en dólares desde Latinoamérica.",
+    "accion": "SEGUIR @capitanfintech"
+  }
+]

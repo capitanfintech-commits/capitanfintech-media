@@ -1,0 +1,46 @@
+[
+  {
+    "tipo": "portada",
+    "antetitulo": "Trabajo remoto",
+    "titulo": "Cómo cobrar en dólares desde Latinoamérica",
+    "tam": 88,
+    "sub": "Las vías que usa la gente, con sus ventajas y sus riesgos."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "Plataformas de trabajo independiente",
+    "cuerpo": "A favor: el cliente le paga a la plataforma y ella te paga a ti. Hay respaldo si el cliente no cumple.\n\nEn contra: cobran comisión y no todas operan en todos los países."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "Transferencia internacional",
+    "cuerpo": "A favor: es la vía más formal y la que conocen las empresas.\n\nEn contra: suele ser lenta y cara, y necesitas una cuenta que pueda recibir dólares."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "Cuentas y billeteras digitales",
+    "cuerpo": "A favor: se abren desde el teléfono y reciben pagos del exterior.\n\nEn contra: las comisiones y los límites cambian, y te pueden bloquear la cuenta si rompes sus reglas."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "Stablecoins",
+    "cuerpo": "A favor: son dólares digitales que llegan en minutos, sin banco de por medio.\n\nEn contra: dependes del emisor. Y si envías a la red o a la dirección equivocada, no hay reclamo.",
+    "nota": "Esto es educación, no asesoría financiera."
+  },
+  {
+    "tipo": "lista",
+    "titulo": "Antes de aceptar un pago",
+    "items": [
+      "Revisa qué vías funcionan de verdad en tu país",
+      "Calcula cuánto te queda después de comisiones y cambio",
+      "Averigua qué impuestos te tocan donde vives",
+      "Nunca pagues para que te paguen: es una estafa clásica"
+    ]
+  },
+  {
+    "tipo": "cierre",
+    "titulo": "¿Cómo cobras tú?",
+    "cuerpo": "Cuéntalo en los comentarios: le sirve a alguien que está empezando.",
+    "accion": "GUARDA ESTA PUBLICACIÓN"
+  }
+]

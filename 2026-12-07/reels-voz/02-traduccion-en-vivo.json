@@ -1,0 +1,84 @@
+{
+  "etiqueta": "TRADUCCIÓN EN VIVO CON IA",
+  "escenas": [
+    {
+      "texto": "Tu teléfono ya puede empezar a traducir una conversación en vivo en menos de 2 segundos.",
+      "voz": "Tu teléfono ya puede empezar a traducir una conversación en vivo en menos de dos segundos.",
+      "dato": "2 seg",
+      "tam_dato": 200,
+      "resalta": [
+        "menos de 2 segundos."
+      ],
+      "segundos": 5.81
+    },
+    {
+      "texto": "El 2 de diciembre, Google lanzó un modelo de traducción por voz para más de 70 idiomas.",
+      "voz": "El dos de diciembre, Google lanzó un modelo de traducción por voz para más de setenta idiomas.",
+      "dato": "+70 idiomas",
+      "tam_dato": 130,
+      "resalta": [
+        "más de 70 idiomas."
+      ],
+      "segundos": 6.06
+    },
+    {
+      "texto": "Según la empresa, está llegando a su aplicación de traducción en Android y iPhone, en todo el mundo.",
+      "resalta": [
+        "en todo el mundo."
+      ],
+      "voz": "Según la empresa, está llegando a su aplicación de traducción en Android y iPhone, en todo el mundo.",
+      "segundos": 6.45
+    },
+    {
+      "texto": "¿Y eso qué tiene que ver con tu dinero?",
+      "resalta": [
+        "con tu dinero?"
+      ],
+      "voz": "¿Y eso qué tiene que ver con tu dinero?",
+      "segundos": 2.52
+    },
+    {
+      "texto": "Durante años, no hablar inglés fue la gran barrera para cobrar en dólares desde Latinoamérica.",
+      "resalta": [
+        "cobrar en dólares"
+      ],
+      "voz": "Durante años, no hablar inglés fue la gran barrera para cobrar en dólares desde Latinoamérica.",
+      "segundos": 6.06
+    },
+    {
+      "texto": "Esa barrera se está haciendo más bajita. Pero no desaparece.",
+      "resalta": [
+        "Pero no desaparece."
+      ],
+      "voz": "Esa barrera se está haciendo más bajita. Pero no desaparece.",
+      "segundos": 3.87
+    },
+    {
+      "texto": "La máquina traduce palabras. No negocia, no entiende al cliente ni cumple una entrega por ti.",
+      "resalta": [
+        "No negocia,"
+      ],
+      "voz": "La máquina traduce palabras. No negocia, no entiende al cliente ni cumple una entrega por ti.",
+      "segundos": 6.0
+    },
+    {
+      "texto": "El idioma pesa menos. Lo que sabes hacer pesa más.",
+      "resalta": [
+        "Lo que sabes hacer",
+        "pesa más."
+      ],
+      "voz": "El idioma pesa menos. Lo que sabes hacer pesa más.",
+      "segundos": 3.23
+    },
+    {
+      "texto": "¿Trabajarías para un cliente de otro país? Coméntalo y sígueme.",
+      "resalta": [
+        "Coméntalo y sígueme."
+      ],
+      "voz": "¿Trabajarías para un cliente de otro país? Coméntalo y sígueme.",
+      "segundos": 4.06
+    }
+  ],
+  "voz_id": "es-MX-JorgeNeural",
+  "voz_ritmo": "+10%"
+}

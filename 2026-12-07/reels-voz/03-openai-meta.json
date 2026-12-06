@@ -1,0 +1,84 @@
+{
+  "etiqueta": "EL NEGOCIO DE LA IA",
+  "escenas": [
+    {
+      "texto": "La empresa detrás de ChatGPT va casi 20% por debajo de su propia meta de ingresos.",
+      "voz": "La empresa detrás de ChatGPT va casi veinte por ciento por debajo de su propia meta de ingresos.",
+      "dato": "-20%",
+      "tam_dato": 200,
+      "resalta": [
+        "casi 20%"
+      ],
+      "segundos": 6.19
+    },
+    {
+      "texto": "Lo reportó el diario Wall Street Journal, a comienzos de diciembre.",
+      "resalta": [
+        "Wall Street Journal"
+      ],
+      "voz": "Lo reportó el diario Wall Street Journal, a comienzos de diciembre.",
+      "segundos": 4.32
+    },
+    {
+      "texto": "Según ese reporte, OpenAI factura cerca de 50 mil millones de dólares al año.",
+      "voz": "Según ese reporte, OpenAI factura cerca de cincuenta mil millones de dólares al año.",
+      "dato": "$50.000 M",
+      "tam_dato": 150,
+      "resalta": [
+        "50 mil millones"
+      ],
+      "segundos": 5.42
+    },
+    {
+      "texto": "Es muchísimo dinero. Pero lleva dos meses casi sin crecer.",
+      "resalta": [
+        "casi sin crecer."
+      ],
+      "voz": "Es muchísimo dinero. Pero lleva dos meses casi sin crecer.",
+      "segundos": 3.74
+    },
+    {
+      "texto": "Son cifras de prensa, no oficiales. Aun así, la lección sirve.",
+      "resalta": [
+        "la lección sirve."
+      ],
+      "voz": "Son cifras de prensa, no oficiales. Aun así, la lección sirve.",
+      "segundos": 4.0
+    },
+    {
+      "texto": "Ni con la tecnología más de moda el dinero llega solo.",
+      "resalta": [
+        "el dinero llega solo."
+      ],
+      "voz": "Ni con la tecnología más de moda el dinero llega solo.",
+      "segundos": 3.48
+    },
+    {
+      "texto": "Así que desconfía de quien te promete miles de dólares al mes con IA y sin esfuerzo.",
+      "voz": "Así que desconfía de quien te promete miles de dólares al mes con inteligencia artificial y sin esfuerzo.",
+      "resalta": [
+        "desconfía",
+        "sin esfuerzo."
+      ],
+      "segundos": 6.77
+    },
+    {
+      "texto": "Con IA se gana dinero como en cualquier oficio: resolviéndole un problema a alguien que paga.",
+      "voz": "Con inteligencia artificial se gana dinero como en cualquier oficio: resolviéndole un problema a alguien que paga.",
+      "resalta": [
+        "alguien que paga."
+      ],
+      "segundos": 7.35
+    },
+    {
+      "texto": "¿Te han ofrecido un curso así? Coméntalo y sígueme.",
+      "resalta": [
+        "Coméntalo y sígueme."
+      ],
+      "voz": "¿Te han ofrecido un curso así? Coméntalo y sígueme.",
+      "segundos": 3.29
+    }
+  ],
+  "voz_id": "es-MX-JorgeNeural",
+  "voz_ritmo": "+10%"
+}
