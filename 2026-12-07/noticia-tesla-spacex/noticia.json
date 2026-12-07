@@ -1,0 +1,24 @@
+[
+  {
+    "archivo": "1-tesla-spacex.png",
+    "etiqueta": "NOTICIA DEL DÍA",
+    "titulo": "Tesla y SpaceX no se fusionan",
+    "dato": "-10,4%",
+    "pie_dato": "cayó la acción de Tesla este lunes. Cerró en $368,12.",
+    "puntos": [
+      [
+        "Qué pasó",
+        "Tesla informó al regulador de EE. UU. que terminaron las conversaciones para unirse con SpaceX. SpaceX lo confirmó en un documento propio."
+      ],
+      [
+        "Por qué",
+        "Los comités independientes de cada empresa no lograron ponerse de acuerdo en el precio ni en otros términos."
+      ],
+      [
+        "Lo que estaba en juego",
+        "Habría sido la fusión más grande de la historia. Las dos empresas las dirige Elon Musk. Hoy también cayó Nvidia: 5,7%."
+      ]
+    ],
+    "fuente": "Fuentes: Electrek, Austin American-Statesman, Yahoo Finance. 7 de diciembre de 2026."
+  }
+]
