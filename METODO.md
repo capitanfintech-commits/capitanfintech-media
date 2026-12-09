@@ -40,7 +40,7 @@ Guía para preparar y programar cada semana el contenido de @capitanfintech en I
 
 ## La semana tipo
 
-Todo se publica a las 12:30 p. m. hora de Caracas (UTC-4). El plan gratuito de Buffer admite 10 publicaciones programadas a la vez: 5 de X y 5 de Instagram (2 carruseles y 3 reels). Las historias del parte diario se publican al momento y no ocupan cupo.
+Carruseles y posts de X se publican a las 12:30 p. m. hora de Caracas (UTC-4); los reels, a las 6:30 p. m. El plan gratuito de Buffer admite 10 publicaciones programadas a la vez: 5 de X y 5 de Instagram (2 carruseles y 3 reels). Las historias del parte diario se publican al momento y no ocupan cupo.
 
 | Día | X | Instagram |
 |---|---|---|
@@ -70,6 +70,10 @@ La semana tiene un hilo conductor: los carruseles, los reels y los posts de X se
 5. Haz commit y push a `main`. Anota el identificador del commit.
 
 ## Cómo se programa en Buffer
+
+**Cambio de Buffer (diciembre de 2026): las imágenes y los videos ya no se adjuntan por dirección.** Primero se sube cada archivo con `upload_asset` (organización `6b088695bae09570889e74b8`, `url` = dirección de raw.githubusercontent.com fijada al commit) y luego se adjunta por su `id`: `{"image": {"id": "...", "metadata": {"altText": "..."}}}` o `{"video": {"id": "..."}}`. Si `upload_asset` devuelve `processing`, se consulta con `list_assets` hasta que diga `ready`. Donde este documento diga "imagen por su dirección", léase "subida con `upload_asset` y adjunta por id".
+
+**Horarios (decisión del dueño, 8 de diciembre de 2026): los reels se programan a las 6:30 p. m. hora de Caracas** (`T18:30:00-04:00`); carruseles y posts de X siguen a las 12:30 p. m. Esto manda sobre cualquier otra hora que diga este documento o el mensaje de la tarea.
 
 - Organización: "My organization" (`6b088695bae09570889e74b8`).
 - Canal de X: `6b088b9a8541f09ecbb513b1`. Canal de Instagram: `6b0889758541f09ecbb50187`. Si alguno falla, vuelve a listarlos.
@@ -134,7 +138,21 @@ De los 10 reels más destacados de 7 cuentas de finanzas e IA: todos tienen voz,
 
 Se copia la estructura, nunca el guion: los datos, los ejemplos y la redacción son propios y pensados para Latinoamérica. Los temas salen de la actualidad de la semana, no de definiciones genéricas. El cierre pide una acción fácil (seguir, comentar una palabra) sin prometer enviar nada.
 
-### Cómo se hacen (voz + subtítulos)
+### Formato 2: ritmo rápido (OBLIGATORIO desde el 8 de diciembre de 2026)
+
+Los reels anteriores (texto fijo sobre fondo azul) se veían 6 segundos de promedio. Todo reel nuevo se hace con `herramientas/reel_v2.py`: guion con `"formato": 2` en `AAAA-MM-DD/reels-voz/NN-tema.json` (el montaje de GitHub Actions lo detecta solo). Mira la cabecera de `reel_v2.py` para el esquema y usa `2026-12-07/reels-voz/04-traduccion-v2.json` como modelo.
+
+Reglas del guion:
+- **El primer segundo es el gancho**: el conflicto o el dato más fuerte, dicho a la persona ("No hablar inglés te ha costado dinero"). Nunca un saludo, un contexto ni "hoy te cuento".
+- De 20 a 30 segundos en total, 7 u 8 escenas, ninguna de más de 5 segundos.
+- Cada escena se parte en golpes de 1 a 4 palabras en pantalla; lo importante va *resaltado*.
+- Cambia de fondo en cada escena (rojo para alarma o advertencia, oro para el giro, azul y negro para datos) y pon un visual (numero, grafica, barras, tachar, pregunta) en al menos la mitad.
+- Todo dato lleva su `fuente` en la escena. Si es un reporte de prensa, se dice "según...".
+- La última escena es una pregunta que invite a comentar.
+- Antes de subir: `python3 reel_v2.py guion.json carpeta --muestras` y MIRA todos los cuadros. La duración estimada debe quedar bajo 32 s.
+- En Buffer, elige la portada con `metadata.thumbnailOffset` (milisegundos) en un cuadro donde se lea el gancho completo.
+
+### Formato anterior, solo como referencia (voz + subtítulos)
 
 1. Antes de producir, revisa en Buffer si ya hay reels programados para esa semana. Si los hay, no hagas más.
 2. Escribe el guion: 7 a 9 frases cortas, 40 a 60 segundos en total. Verifica cada dato.
