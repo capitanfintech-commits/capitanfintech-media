@@ -21,6 +21,10 @@ Guion:
 Cada golpe es [texto en pantalla, texto que dice la voz]. En pantalla, *así* va resaltado.
 La voz de la escena es la unión de sus golpes: cifras en letras. Golpes de 1 a 4 palabras.
 Visuales: numero, texto, grafica (dir: baja | sube | plana), barras, tachar, pregunta.
+Video de fondo (formato documental): "clip": {"archivo": "clips-NN/a.mp4", "url": "https://..."}
+en la escena. La ruta es relativa al guion; si el archivo no existe se descarga de "url" y se
+guarda. Con clip, el video ocupa toda la pantalla y el texto baja a subtítulo. Opcionales:
+"zoom": 1.3 y "espejo": true para reutilizar un clip sin que se note.
 Reglas: la primera escena es el gancho (sin saludo, con el dato o el conflicto);
 ninguna escena de más de 4 segundos; total de 20 a 30 segundos. Sin flechas ni emojis.
 """
@@ -228,8 +232,74 @@ VISUALES = {"numero": v_numero, "texto": v_texto, "grafica": v_grafica, "barras"
 
 # ---------- montaje ----------
 
+class Clips:
+    """Fondos de video. Cada clip se pasa a cuadros JPEG de 1080 x 1920 y se reproduce
+    en vaivén (ida y vuelta), así un clip de 3 segundos cubre una escena más larga."""
+
+    def __init__(self, base, tmp):
+        self.base, self.tmp, self.n, self.mem = base, tmp, {}, {}
+
+    def preparar(self, e, i):
+        c = e.get("clip")
+        if not c:
+            return
+        ruta = os.path.join(self.base, c["archivo"])
+        if not os.path.exists(ruta) and c.get("url"):
+            import urllib.request
+            os.makedirs(os.path.dirname(ruta), exist_ok=True)
+            req = urllib.request.Request(c["url"], headers={"User-Agent": "capitanfintech-reels"})
+            with urllib.request.urlopen(req, timeout=120) as r, open(ruta, "wb") as fh:
+                fh.write(r.read())
+        if not os.path.exists(ruta):
+            return
+        z = c.get("zoom", 1.0)
+        vf = f"fps={FPS},scale={int(W * z)}:{int(H * z)}:force_original_aspect_ratio=increase,crop={W}:{H}"
+        if c.get("espejo"):
+            vf += ",hflip"
+        carpeta = os.path.join(self.tmp, f"clip{i:02d}")
+        os.makedirs(carpeta, exist_ok=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ruta, "-vf", vf, "-q:v", "3",
+                        os.path.join(carpeta, "%04d.jpg")], check=True)
+        self.n[i] = (carpeta, len(os.listdir(carpeta)))
+
+    def cuadro(self, i, ts):
+        carpeta, n = self.n[i]
+        k = int(ts * FPS) % (2 * n - 2) if n > 1 else 0
+        if k >= n:
+            k = 2 * n - 2 - k
+        key = (i, k)
+        if key not in self.mem:
+            if len(self.mem) > 8:
+                self.mem.clear()
+            self.mem[key] = Image.open(os.path.join(carpeta, f"{k + 1:04d}.jpg")).convert("RGB")
+        return self.mem[key].copy()
+
+    def limpiar(self):
+        for carpeta, _ in self.n.values():
+            for f in os.listdir(carpeta):
+                os.remove(os.path.join(carpeta, f))
+            os.rmdir(carpeta)
+
+
+def _velo():
+    """Oscurece un poco todo el cuadro y más la franja de subtítulos y la cabecera."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    px = im.load()
+    for y in range(H):
+        a = 70
+        if y < 420:
+            a += int(90 * (1 - y / 420))
+        if y > 1000:
+            a += int(120 * min(1, (y - 1000) / 380))
+        for x in range(W):
+            px[x, y] = (0, 0, 0, min(230, a))
+    return im
+
+
 class Reel:
-    def __init__(self, guion):
+    def __init__(self, guion, base=".", tmp=None):
+        self.clips = Clips(base, tmp) if tmp else None
+        self.velo = None
         self.g = guion
         self.esc = guion["escenas"]
         self.fondos = {n: fondo(n) for n in {e.get("fondo", "azul") for e in self.esc}}
@@ -272,12 +342,14 @@ class Reel:
             t += e["_dur"]
         self.total = t
 
-    def bloque_golpe(self, i, k, con_visual):
+    def bloque_golpe(self, i, k, con_visual, sub=False):
         key = (i, k)
         if key not in self.cache:
             e = self.esc[i]
-            pal = FONDOS[e.get("fondo", "azul")]
-            if con_visual:
+            pal = FONDOS["negro" if sub else e.get("fondo", "azul")]
+            if sub:
+                self.cache[key] = bloque(e["golpes"][k][0], 980, 400, 124, pal[2], pal[3], pal[4])
+            elif con_visual:
                 self.cache[key] = bloque(e["golpes"][k][0], 980, 440, 150, pal[2], pal[3], pal[4])
             else:
                 self.cache[key] = bloque(e["golpes"][k][0], 980, 900, 210, pal[2], pal[3], pal[4])
@@ -291,12 +363,27 @@ class Reel:
         tb = ts - e["_ini"][k]
         nombre = e.get("fondo", "azul")
         pal = FONDOS[nombre]
-        off = int((t * 130) % PERIODO)
-        lz = self.fondos[nombre].crop((0, off, W, off + H))
         v = e.get("visual")
-        if v:
-            VISUALES[v["tipo"]](lz, v, ts, pal)
-        pegar(lz, self.bloque_golpe(i, k, bool(v)), W / 2, 1210 if v else 880, golpe_escala(tb))
+        con_clip = bool(self.clips and i in self.clips.n) or (e.get("clip") and not self.clips)
+        if con_clip:
+            pal = FONDOS["negro"]
+            nombre = "negro"
+            if self.clips and i in self.clips.n:
+                lz = self.clips.cuadro(i, ts)
+            else:  # muestra sin el archivo del clip
+                lz = Image.new("RGB", (W, H), (40, 46, 58))
+            if self.velo is None:
+                self.velo = _velo()
+            lz.paste(self.velo, (0, 0), self.velo)
+            if v:
+                VISUALES[v["tipo"]](lz, v, ts, pal)
+            pegar(lz, self.bloque_golpe(i, k, bool(v), sub=True), W / 2, 1330, golpe_escala(tb))
+        else:
+            off = int((t * 130) % PERIODO)
+            lz = self.fondos[nombre].crop((0, off, W, off + H))
+            if v:
+                VISUALES[v["tipo"]](lz, v, ts, pal)
+            pegar(lz, self.bloque_golpe(i, k, bool(v)), W / 2, 1210 if v else 880, golpe_escala(tb))
         if e.get("fuente"):
             d = ImageDraw.Draw(lz)
             f = F(30, "Medium")
@@ -375,10 +462,15 @@ def estimar(reel):
 def main():
     guion = json.load(open(sys.argv[1], encoding="utf-8"))
     salida = sys.argv[2]
-    reel = Reel(guion)
+    base = os.path.dirname(os.path.abspath(sys.argv[1]))
     if "--muestras" in sys.argv:
-        estimar(reel)
         os.makedirs(salida, exist_ok=True)
+        reel = Reel(guion, base, os.path.join(salida, "_clips"))
+        for i, e in enumerate(reel.esc):
+            c = e.get("clip")
+            if c and os.path.exists(os.path.join(base, c["archivo"])):
+                reel.clips.preparar(e, i)
+        estimar(reel)
         reel.cuadro(0).save(os.path.join(salida, "00-portada.png"))
         for i, e in enumerate(reel.esc):
             for k, s in enumerate(e["_ini"]):
@@ -388,6 +480,9 @@ def main():
         return
     tmp = salida + ".partes"
     os.makedirs(tmp, exist_ok=True)
+    reel = Reel(guion, base, tmp)
+    for i, e in enumerate(reel.esc):
+        reel.clips.preparar(e, i)
     pista = None
     if "--mudo" in sys.argv:
         estimar(reel)
@@ -412,6 +507,7 @@ def main():
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-c", "copy", "-movflags", "+faststart", parcial],
                        check=True)
     os.replace(parcial, salida)
+    reel.clips.limpiar()
     for f in os.listdir(tmp):
         os.remove(os.path.join(tmp, f))
     os.rmdir(tmp)
