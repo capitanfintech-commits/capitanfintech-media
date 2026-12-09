@@ -1,0 +1,170 @@
+{
+ "formato": 2,
+ "etiqueta": "IA y tu dinero",
+ "voz_id": "es-MX-JorgeNeural",
+ "voz_ritmo": "+15%",
+ "escenas": [
+  {
+   "fondo": "rojo",
+   "golpes": [
+    [
+     "NO HABLAR *INGLÉS*",
+     "No hablar inglés"
+    ],
+    [
+     "TE HA COSTADO *DINERO*",
+     "te ha costado dinero."
+    ]
+   ]
+  },
+  {
+   "fondo": "oro",
+   "golpes": [
+    [
+     "ESO ESTÁ",
+     "Eso está"
+    ],
+    [
+     "*CAMBIANDO*",
+     "cambiando."
+    ]
+   ]
+  },
+  {
+   "fondo": "azul",
+   "visual": {
+    "tipo": "numero",
+    "valor": 2,
+    "prefijo": "<",
+    "pie": "segundos"
+   },
+   "fuente": "Fuente: Google, 2 de diciembre de 2026",
+   "golpes": [
+    [
+     "GOOGLE LANZÓ",
+     "Google lanzó"
+    ],
+    [
+     "UN *TRADUCTOR DE VOZ*",
+     "un traductor de voz"
+    ],
+    [
+     "ARRANCA EN *MENOS DE 2 SEGUNDOS*",
+     "que empieza a traducir en menos de dos segundos."
+    ]
+   ]
+  },
+  {
+   "fondo": "negro",
+   "visual": {
+    "tipo": "numero",
+    "valor": 70,
+    "prefijo": "+",
+    "pie": "idiomas"
+   },
+   "fuente": "Fuente: Google",
+   "golpes": [
+    [
+     "MÁS DE *70 IDIOMAS*",
+     "En más de setenta idiomas,"
+    ],
+    [
+     "DESDE *TU TELÉFONO*",
+     "desde tu teléfono."
+    ]
+   ]
+  },
+  {
+   "fondo": "azul",
+   "visual": {
+    "tipo": "grafica",
+    "dir": "baja"
+   },
+   "golpes": [
+    [
+     "LA *BARRERA*",
+     "La barrera"
+    ],
+    [
+     "PARA COBRAR DE AFUERA",
+     "para trabajar con clientes de afuera"
+    ],
+    [
+     "*ESTÁ BAJANDO*",
+     "está bajando."
+    ]
+   ]
+  },
+  {
+   "fondo": "rojo",
+   "golpes": [
+    [
+     "PERO *OJO*",
+     "Pero ojo:"
+    ],
+    [
+     "LA MÁQUINA *TRADUCE*",
+     "la máquina traduce."
+    ],
+    [
+     "NO *NEGOCIA*",
+     "No negocia,"
+    ],
+    [
+     "NI *ENTREGA* POR TI",
+     "ni entrega el trabajo por ti."
+    ]
+   ]
+  },
+  {
+   "fondo": "azul",
+   "visual": {
+    "tipo": "barras",
+    "items": [
+     [
+      "El idioma",
+      38
+     ],
+     [
+      "Lo que sabes hacer",
+      100
+     ]
+    ]
+   },
+   "golpes": [
+    [
+     "EL IDIOMA PESA *MENOS*",
+     "El idioma pesa menos."
+    ],
+    [
+     "LO QUE SABES HACER",
+     "Lo que sabes hacer,"
+    ],
+    [
+     "PESA *MÁS*",
+     "pesa más."
+    ]
+   ]
+  },
+  {
+   "fondo": "oro",
+   "visual": {
+    "tipo": "pregunta"
+   },
+   "golpes": [
+    [
+     "¿TRABAJARÍAS PARA",
+     "¿Trabajarías para"
+    ],
+    [
+     "UN CLIENTE DE *OTRO PAÍS*?",
+     "un cliente de otro país?"
+    ],
+    [
+     "*COMÉNTALO*",
+     "Coméntalo."
+    ]
+   ]
+  }
+ ]
+}

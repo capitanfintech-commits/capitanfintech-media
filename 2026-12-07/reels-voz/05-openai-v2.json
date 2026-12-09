@@ -1,0 +1,149 @@
+{
+ "formato": 2,
+ "etiqueta": "El negocio de la IA",
+ "voz_id": "es-MX-JorgeNeural",
+ "voz_ritmo": "+15%",
+ "escenas": [
+  {
+   "fondo": "rojo",
+   "fuente": "Según un reporte de The Wall Street Journal",
+   "golpes": [
+    [
+     "NI *CHATGPT*",
+     "Ni la empresa de ChatGPT"
+    ],
+    [
+     "GANA LO QUE *ESPERABA*",
+     "está ganando lo que esperaba."
+    ]
+   ]
+  },
+  {
+   "fondo": "negro",
+   "visual": {
+    "tipo": "numero",
+    "valor": 20,
+    "prefijo": "-",
+    "sufijo": "%",
+    "color": "rojo",
+    "pie": "bajo su meta"
+   },
+   "fuente": "Reporte de The Wall Street Journal. Cifras no oficiales.",
+   "golpes": [
+    [
+     "CASI *20%*",
+     "Va casi veinte por ciento"
+    ],
+    [
+     "POR DEBAJO DE *SU META*",
+     "por debajo de su propia meta de ingresos,"
+    ],
+    [
+     "SEGÚN EL *WSJ*",
+     "según el Wall Street Journal."
+    ]
+   ]
+  },
+  {
+   "fondo": "azul",
+   "visual": {
+    "tipo": "grafica",
+    "dir": "plana"
+   },
+   "fuente": "Reporte de The Wall Street Journal. Cifras no oficiales.",
+   "golpes": [
+    [
+     "FACTURA *$50.000 MILLONES*",
+     "Factura unos cincuenta mil millones de dólares al año,"
+    ],
+    [
+     "PERO LLEVA *2 MESES*",
+     "pero lleva dos meses"
+    ],
+    [
+     "CASI *SIN CRECER*",
+     "casi sin crecer."
+    ]
+   ]
+  },
+  {
+   "fondo": "oro",
+   "golpes": [
+    [
+     "SI A ELLOS",
+     "Si a ellos"
+    ],
+    [
+     "EL DINERO *NO LES LLEGA SOLO*",
+     "el dinero no les llega solo,"
+    ],
+    [
+     "A TI *TAMPOCO*",
+     "a ti tampoco."
+    ]
+   ]
+  },
+  {
+   "fondo": "rojo",
+   "visual": {
+    "tipo": "tachar",
+    "t": "DINERO FÁCIL"
+   },
+   "golpes": [
+    [
+     "*DESCONFÍA*",
+     "Desconfía"
+    ],
+    [
+     "DE QUIEN PROMETE *MILES*",
+     "de quien te promete miles de dólares"
+    ],
+    [
+     "CON IA Y *SIN ESFUERZO*",
+     "con inteligencia artificial y sin esfuerzo."
+    ]
+   ]
+  },
+  {
+   "fondo": "azul",
+   "golpes": [
+    [
+     "AQUÍ SE GANA",
+     "Aquí se gana"
+    ],
+    [
+     "COMO EN *CUALQUIER OFICIO*",
+     "como en cualquier oficio:"
+    ],
+    [
+     "RESOLVIENDO UN *PROBLEMA*",
+     "resolviéndole un problema"
+    ],
+    [
+     "A ALGUIEN *QUE PAGA*",
+     "a alguien que paga."
+    ]
+   ]
+  },
+  {
+   "fondo": "oro",
+   "visual": {
+    "tipo": "pregunta"
+   },
+   "golpes": [
+    [
+     "¿TE OFRECIERON",
+     "¿Te han ofrecido"
+    ],
+    [
+     "UN *CURSO* ASÍ?",
+     "un curso así?"
+    ],
+    [
+     "*COMÉNTALO*",
+     "Coméntalo."
+    ]
+   ]
+  }
+ ]
+}

@@ -195,6 +195,21 @@ def render(guion, salida, mudo=False, muestras=False):
     return salida
 
 
+def _despacho():
+    """Los guiones con "formato": 2 se montan con reel_v2.py (ritmo rápido)."""
+    try:
+        if json.load(open(sys.argv[1], encoding="utf-8")).get("formato") == 2:
+            import reel_v2
+            reel_v2.main()
+            return True
+    except (IndexError, OSError, ValueError):
+        pass
+    return False
+
+
+if __name__ == "__main__" and _despacho():
+    sys.exit(0)
+
 if __name__ == "__main__":
     with open(sys.argv[1], encoding="utf-8") as fh:
         g = json.load(fh)
