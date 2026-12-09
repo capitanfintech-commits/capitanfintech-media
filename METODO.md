@@ -152,6 +152,15 @@ Reglas del guion:
 - Antes de subir: `python3 reel_v2.py guion.json carpeta --muestras` y MIRA todos los cuadros. La duración estimada debe quedar bajo 32 s.
 - En Buffer, elige la portada con `metadata.thumbnailOffset` (milisegundos) en un cuadro donde se lea el gancho completo.
 
+### Video de fondo: formato documental (aprobado por el dueño el 8 de diciembre de 2026)
+
+El dueño aprobó este formato como el de la cuenta: la imagen es la protagonista y el texto es subtítulo. Modelo: `2026-12-07/reels-voz/06-openai-doc.json`. Cada escena lleva `"clip": {"archivo": "clips-NN/nombre.mp4", "url": "..."}`; el montaje descarga el clip, lo guarda en el repositorio y lo usa a pantalla completa. La última escena (la pregunta) va sin clip, con fondo `oro`.
+
+De dónde salen los clips:
+- **Video generado con IA** por Composio: `GEMINI_GENERATE_VIDEOS` (`aspect_ratio: "9:16"`, `resolution: "720p"`, `duration_seconds: 3`) y luego `GEMINI_WAIT_FOR_VIDEO`; la dirección `video_file.s3url` vence en una hora, así que sube el guion enseguida. Cuesta unos 0,21 USD por clip del saldo del dueño en Composio. **Tope: 5 clips por reel y 5 USD al mes en total; si el saldo no alcanza, NO insistas ni pidas recarga: haz ese reel sin clips (formato 2 normal) y dilo en el resumen.** Anota en el resumen cuánto se gastó.
+- Un clip se puede repetir en otra escena con `"zoom": 1.35` y `"espejo": true`.
+- Pide tomas de objetos y ambientes (pantallas, centros de datos, dinero, alguien de espaldas). Nunca personas reales, caras, logos, marcas ni texto legible. Mira un cuadro de cada clip antes de publicar.
+
 ### Formato anterior, solo como referencia (voz + subtítulos)
 
 1. Antes de producir, revisa en Buffer si ya hay reels programados para esa semana. Si los hay, no hagas más.
