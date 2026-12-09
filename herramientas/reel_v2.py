@@ -387,7 +387,7 @@ class Reel:
         if e.get("fuente"):
             d = ImageDraw.Draw(lz)
             f = F(30, "Medium")
-            d.text(((W - d.textlength(e["fuente"], font=f)) / 2, 1478), e["fuente"], font=f,
+            d.text(((W - d.textlength(e["fuente"], font=f)) / 2, 1548 if con_clip else 1478), e["fuente"], font=f,
                    fill=pal[2] if nombre != "oro" else AZUL)
         if i > 0 and ts < 0.16:  # sacudida y destello en cada corte
             a = 1 - ts / 0.16
