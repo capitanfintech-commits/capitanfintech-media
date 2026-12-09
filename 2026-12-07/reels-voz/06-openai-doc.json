@@ -1,0 +1,175 @@
+{
+ "formato": 2,
+ "etiqueta": "El negocio de la IA",
+ "voz_id": "es-MX-JorgeNeural",
+ "voz_ritmo": "+15%",
+ "escenas": [
+  {
+   "fondo": "rojo",
+   "fuente": "Según un reporte de The Wall Street Journal",
+   "golpes": [
+    [
+     "NI *CHATGPT*",
+     "Ni la empresa de ChatGPT"
+    ],
+    [
+     "GANA LO QUE *ESPERABA*",
+     "está ganando lo que esperaba."
+    ]
+   ],
+   "clip": {
+    "archivo": "clips-06/a-pantallas-rojo.mp4",
+    "url": "https://temp.4d4f16c61d89ec64e760039c4ec50717.r2.cloudflarestorage.com/project_scope/ok_wvtaK3Ue6_u_/pr_1GW0s1H7AhmR/files/dx08zdzz76f7.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=7685aa30fee07632b83ea58979a398d0%2F20261209%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261209T025812Z&X-Amz-Expires=3600&X-Amz-Signature=481183e7ba85483d4f297e4752f07d688e133c85606f95fbc09185adba6e391c&X-Amz-SignedHeaders=host&x-id=GetObject"
+   }
+  },
+  {
+   "fondo": "negro",
+   "visual": {
+    "tipo": "numero",
+    "valor": 20,
+    "prefijo": "-",
+    "sufijo": "%",
+    "color": "rojo",
+    "pie": "bajo su meta"
+   },
+   "fuente": "Reporte de The Wall Street Journal. Cifras no oficiales.",
+   "golpes": [
+    [
+     "CASI *20%*",
+     "Va casi veinte por ciento"
+    ],
+    [
+     "POR DEBAJO DE *SU META*",
+     "por debajo de su propia meta de ingresos,"
+    ],
+    [
+     "SEGÚN EL *WSJ*",
+     "según el Wall Street Journal."
+    ]
+   ],
+   "clip": {
+    "archivo": "clips-06/b-centro-datos.mp4",
+    "url": "https://temp.4d4f16c61d89ec64e760039c4ec50717.r2.cloudflarestorage.com/project_scope/ok_wvtaK3Ue6_u_/pr_1GW0s1H7AhmR/files/r3q7oh0lwsui.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=7685aa30fee07632b83ea58979a398d0%2F20261209%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261209T025822Z&X-Amz-Expires=3600&X-Amz-Signature=29b6e0e4c3cdfea1c474ed287aa3ddd412efdad8c09c7321dc355ad859abd487&X-Amz-SignedHeaders=host&x-id=GetObject"
+   }
+  },
+  {
+   "fondo": "azul",
+   "visual": {
+    "tipo": "grafica",
+    "dir": "plana"
+   },
+   "fuente": "Reporte de The Wall Street Journal. Cifras no oficiales.",
+   "golpes": [
+    [
+     "FACTURA *$50.000 MILLONES*",
+     "Factura unos cincuenta mil millones de dólares al año,"
+    ],
+    [
+     "PERO LLEVA *2 MESES*",
+     "pero lleva dos meses"
+    ],
+    [
+     "CASI *SIN CRECER*",
+     "casi sin crecer."
+    ]
+   ],
+   "clip": {
+    "archivo": "clips-06/c-contadora-billetes.mp4",
+    "url": "https://temp.4d4f16c61d89ec64e760039c4ec50717.r2.cloudflarestorage.com/project_scope/ok_wvtaK3Ue6_u_/pr_1GW0s1H7AhmR/files/p3wepvqvp39r.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=7685aa30fee07632b83ea58979a398d0%2F20261209%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261209T025822Z&X-Amz-Expires=3600&X-Amz-Signature=16f57190a4aa11c0e3a7aa4cc1347017e2d8084b4d5f2a56c44dd1ea584f9d1b&X-Amz-SignedHeaders=host&x-id=GetObject"
+   }
+  },
+  {
+   "fondo": "oro",
+   "golpes": [
+    [
+     "SI A ELLOS",
+     "Si a ellos"
+    ],
+    [
+     "EL DINERO *NO LES LLEGA SOLO*",
+     "el dinero no les llega solo,"
+    ],
+    [
+     "A TI *TAMPOCO*",
+     "a ti tampoco."
+    ]
+   ],
+   "clip": {
+    "archivo": "clips-06/d-laptop-noche.mp4",
+    "url": "https://temp.4d4f16c61d89ec64e760039c4ec50717.r2.cloudflarestorage.com/project_scope/ok_wvtaK3Ue6_u_/pr_1GW0s1H7AhmR/files/5xh8094v3x48.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=7685aa30fee07632b83ea58979a398d0%2F20261209%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261209T025822Z&X-Amz-Expires=3600&X-Amz-Signature=4759aeec49021ab3e4e9336b8aaf7781906c9b1e3ff52d15727352b949cd9507&X-Amz-SignedHeaders=host&x-id=GetObject"
+   }
+  },
+  {
+   "fondo": "rojo",
+   "visual": {
+    "tipo": "tachar",
+    "t": "DINERO FÁCIL"
+   },
+   "golpes": [
+    [
+     "*DESCONFÍA*",
+     "Desconfía"
+    ],
+    [
+     "DE QUIEN PROMETE *MILES*",
+     "de quien te promete miles de dólares"
+    ],
+    [
+     "CON IA Y *SIN ESFUERZO*",
+     "con inteligencia artificial y sin esfuerzo."
+    ]
+   ],
+   "clip": {
+    "archivo": "clips-06/e-carro-lujo.mp4",
+    "url": "https://temp.4d4f16c61d89ec64e760039c4ec50717.r2.cloudflarestorage.com/project_scope/ok_wvtaK3Ue6_u_/pr_1GW0s1H7AhmR/files/338ir80kujqa.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=7685aa30fee07632b83ea58979a398d0%2F20261209%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261209T025827Z&X-Amz-Expires=3600&X-Amz-Signature=d79b349aa7b37769113496d4b722247fe07516aa4071cc6403c9bd9909b68175&X-Amz-SignedHeaders=host&x-id=GetObject"
+   }
+  },
+  {
+   "fondo": "azul",
+   "golpes": [
+    [
+     "AQUÍ SE GANA",
+     "Aquí se gana"
+    ],
+    [
+     "COMO EN *CUALQUIER OFICIO*",
+     "como en cualquier oficio:"
+    ],
+    [
+     "RESOLVIENDO UN *PROBLEMA*",
+     "resolviéndole un problema"
+    ],
+    [
+     "A ALGUIEN *QUE PAGA*",
+     "a alguien que paga."
+    ]
+   ],
+   "clip": {
+    "archivo": "clips-06/d-laptop-noche.mp4",
+    "url": "https://temp.4d4f16c61d89ec64e760039c4ec50717.r2.cloudflarestorage.com/project_scope/ok_wvtaK3Ue6_u_/pr_1GW0s1H7AhmR/files/5xh8094v3x48.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=7685aa30fee07632b83ea58979a398d0%2F20261209%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261209T025822Z&X-Amz-Expires=3600&X-Amz-Signature=4759aeec49021ab3e4e9336b8aaf7781906c9b1e3ff52d15727352b949cd9507&X-Amz-SignedHeaders=host&x-id=GetObject",
+    "zoom": 1.35,
+    "espejo": true
+   }
+  },
+  {
+   "fondo": "oro",
+   "visual": {
+    "tipo": "pregunta"
+   },
+   "golpes": [
+    [
+     "¿TE OFRECIERON",
+     "¿Te han ofrecido"
+    ],
+    [
+     "UN *CURSO* ASÍ?",
+     "un curso así?"
+    ],
+    [
+     "*COMÉNTALO*",
+     "Coméntalo."
+    ]
+   ]
+  }
+ ]
+}
