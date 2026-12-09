@@ -1,0 +1,24 @@
+[
+  {
+    "archivo": "1-fed-tasas.png",
+    "etiqueta": "NOTICIA DEL DÍA",
+    "titulo": "La Fed volvió a subir las tasas",
+    "dato": "4,25%",
+    "pie_dato": "es el nuevo techo de la tasa en EE. UU. Subió un cuarto de punto.",
+    "puntos": [
+      [
+        "Qué pasó",
+        "La Reserva Federal, el banco central de EE. UU., subió su tasa este miércoles a un rango de 4% a 4,25%. La votación fue unánime. Es la segunda subida de 2026: la primera fue en septiembre."
+      ],
+      [
+        "Por qué",
+        "La Fed dijo que la inflación sigue alta. Sus proyecciones apuntan a una tasa de 4,6% a fines de 2027, lo que implica más subidas, según CBS News."
+      ],
+      [
+        "Por qué te importa",
+        "Con tasas más altas, pedir prestado en dólares cuesta más. Hoy el S&P 500 cerró casi plano (+0,01%) y bitcoin ronda los $50.000."
+      ]
+    ],
+    "fuente": "Fuentes: CBS News, Al Jazeera, Yahoo Finance, CoinGecko."
+  }
+]
