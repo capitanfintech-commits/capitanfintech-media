@@ -1,0 +1,24 @@
+[
+  {
+    "archivo": "1-wall-street-cae.png",
+    "etiqueta": "NOTICIA DEL DÍA",
+    "titulo": "El Dow perdió 1.586 puntos",
+    "dato": "-3,1%",
+    "pie_dato": "cayó el Dow Jones este jueves. Cerró por debajo de los 50.000 puntos.",
+    "puntos": [
+      [
+        "Qué pasó",
+        "Caída general en la bolsa de EE. UU.: el S&P 500 bajó 2,9% y el Nasdaq, 3%. Nvidia cayó 5,5%. Bitcoin también bajó 5,5% en 24 horas, a unos $47.500."
+      ],
+      [
+        "Por qué",
+        "La Fed subió las tasas el miércoles y proyectó al menos dos subidas más en 2027. Y la inflación de noviembre en EE. UU. salió en 3,7% anual: sigue alta."
+      ],
+      [
+        "El miedo con la IA",
+        "Según reportes de prensa, se pausaron dos proyectos de centros de datos para inteligencia artificial. Las acciones ligadas a la IA siguieron cayendo."
+      ]
+    ],
+    "fuente": "Fuentes: Yahoo Finance, AP, Kiplinger, CoinGecko. 10 de diciembre de 2026."
+  }
+]
