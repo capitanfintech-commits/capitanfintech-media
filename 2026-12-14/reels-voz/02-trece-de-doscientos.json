@@ -1,0 +1,163 @@
+{
+ "formato": 2,
+ "etiqueta": "Remesas",
+ "voz_id": "es-MX-JorgeNeural",
+ "voz_ritmo": "+15%",
+ "escenas": [
+  {
+   "fondo": "rojo",
+   "clip": {
+    "archivo": "../../2026-12-07/reels-voz/clips-06/c-contadora-billetes.mp4",
+    "zoom": 1.2
+   },
+   "golpes": [
+    [
+     "MANDAS *$200*",
+     "Mandas doscientos dólares"
+    ],
+    [
+     "Y *NO LLEGAN* 200",
+     "y no llegan doscientos."
+    ]
+   ]
+  },
+  {
+   "fondo": "negro",
+   "visual": {
+    "tipo": "numero",
+    "valor": 13,
+    "prefijo": "$",
+    "color": "rojo",
+    "pie": "no llegan"
+   },
+   "fuente": "Fuente: Banco Mundial, promedio global, 3.er trimestre de 2025",
+   "golpes": [
+    [
+     "CASI *$13*",
+     "Casi trece dólares"
+    ],
+    [
+     "SE QUEDAN *EN EL CAMINO*",
+     "se quedan en el camino, en promedio."
+    ]
+   ]
+  },
+  {
+   "fondo": "azul",
+   "visual": {
+    "tipo": "texto",
+    "t": "6,36%"
+   },
+   "fuente": "Fuente: Banco Mundial, 3.er trimestre de 2025",
+   "golpes": [
+    [
+     "ES EL *6,36%*",
+     "Es el seis coma treinta y seis por ciento,"
+    ],
+    [
+     "*BANCO MUNDIAL*",
+     "según el Banco Mundial."
+    ]
+   ]
+  },
+  {
+   "fondo": "oro",
+   "golpes": [
+    [
+     "LA COMISIÓN *LA VES*",
+     "La comisión la ves."
+    ],
+    [
+     "EL *TIPO DE CAMBIO*",
+     "El tipo de cambio,"
+    ],
+    [
+     "CASI *NUNCA*",
+     "casi nunca."
+    ]
+   ]
+  },
+  {
+   "fondo": "negro",
+   "visual": {
+    "tipo": "barras",
+    "items": [
+     [
+      "Envío digital: 4,59%",
+      4.59
+     ],
+     [
+      "No digital: 7,30%",
+      7.3
+     ]
+    ]
+   },
+   "fuente": "Fuente: Banco Mundial, promedios globales",
+   "golpes": [
+    [
+     "*DIGITAL:* 4,59%",
+     "Por vía digital cuesta en promedio cuatro coma seis por ciento."
+    ],
+    [
+     "*NO DIGITAL:* 7,30%",
+     "Sin ella, siete coma tres."
+    ]
+   ]
+  },
+  {
+   "fondo": "rojo",
+   "visual": {
+    "tipo": "tachar",
+    "t": "CERO COMISIÓN"
+   },
+   "golpes": [
+    [
+     "CERO COMISIÓN",
+     "Cero comisión"
+    ],
+    [
+     "NO ES *GRATIS*",
+     "no significa gratis."
+    ]
+   ]
+  },
+  {
+   "fondo": "azul",
+   "clip": {
+    "archivo": "../../2026-12-07/reels-voz/clips-06/b-centro-datos.mp4",
+    "zoom": 1.35,
+    "espejo": true
+   },
+   "golpes": [
+    [
+     "PREGUNTA *CUÁNTO LLEGA*",
+     "Pregunta siempre cuánto llega,"
+    ],
+    [
+     "NO CUÁNTO *COBRAN*",
+     "no cuánto cobran."
+    ]
+   ]
+  },
+  {
+   "fondo": "oro",
+   "visual": {
+    "tipo": "pregunta"
+   },
+   "golpes": [
+    [
+     "¿Y A *TI*",
+     "¿Y a ti"
+    ],
+    [
+     "CUÁNTO TE *COBRAN?*",
+     "cuánto te cobran?"
+    ],
+    [
+     "*COMÉNTALO*",
+     "Coméntalo."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "tipo": "portada",
+    "antetitulo": "Remesas",
+    "titulo": "4 formas de enviar dinero",
+    "tam": 96,
+    "sub": "Para mandarle a tu familia: lo bueno y lo malo de cada una, sin recomendarte ninguna."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "1. Agencia con efectivo",
+    "cuerpo": "A favor: no necesitas cuenta y tu familia retira en efectivo.\n\nEn contra: lo no digital cuesta más en promedio. Desde Estados Unidos, además, paga 1% de impuesto."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "2. Banco a banco",
+    "cuerpo": "A favor: es formal y queda registro de todo.\n\nEn contra: suele ser lento y caro, y las dos personas necesitan una cuenta."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "3. Aplicaciones de envío",
+    "cuerpo": "A favor: pagas desde el teléfono, y lo digital cuesta menos en promedio.\n\nEn contra: no todas llegan a todos los países, y tienen límites y verificaciones."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "4. Stablecoins",
+    "cuerpo": "A favor: son dólares digitales que llegan en minutos, cualquier día.\n\nEn contra: quien recibe debe saber usarlas y cambiarlas. Si envías a la red equivocada, no hay reclamo.",
+    "nota": "Esto es educación, no asesoría financiera."
+  },
+  {
+    "tipo": "lista",
+    "titulo": "Señales de alerta",
+    "marca": "x",
+    "items": [
+      "Un cambio demasiado bueno para ser verdad",
+      "Un desconocido te pide enviar primero",
+      "Sin recibo ni forma de rastrearlo"
+    ]
+  },
+  {
+    "tipo": "cierre",
+    "titulo": "¿Cuál usas tú?",
+    "cuerpo": "Coméntalo: le sirve a quien manda dinero por primera vez.",
+    "accion": "COMPARTE CON QUIEN ENVÍA"
+  }
+]

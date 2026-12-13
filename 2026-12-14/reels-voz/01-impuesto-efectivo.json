@@ -1,0 +1,159 @@
+{
+ "formato": 2,
+ "etiqueta": "Remesas",
+ "voz_id": "es-MX-JorgeNeural",
+ "voz_ritmo": "+15%",
+ "escenas": [
+  {
+   "fondo": "rojo",
+   "clip": {
+    "archivo": "../../2026-12-07/reels-voz/clips-06/c-contadora-billetes.mp4"
+   },
+   "golpes": [
+    [
+     "MANDAR *EFECTIVO*",
+     "Mandar efectivo a tu familia"
+    ],
+    [
+     "YA PAGA *IMPUESTO*",
+     "desde Estados Unidos ya paga impuesto."
+    ]
+   ]
+  },
+  {
+   "fondo": "negro",
+   "visual": {
+    "tipo": "numero",
+    "valor": 1,
+    "sufijo": "%",
+    "pie": "de cada envío"
+   },
+   "fuente": "Fuente: BID y agencia EFE",
+   "golpes": [
+    [
+     "*1%* DEL ENVÍO",
+     "Es el uno por ciento de cada envío,"
+    ],
+    [
+     "DESDE *ENERO*",
+     "y rige desde enero."
+    ]
+   ]
+  },
+  {
+   "fondo": "azul",
+   "fuente": "Fuente: BID y agencia EFE",
+   "golpes": [
+    [
+     "SOLO SI *PAGAS*",
+     "Solo aplica si pagas"
+    ],
+    [
+     "CON *EFECTIVO*",
+     "con efectivo,"
+    ],
+    [
+     "GIRO O *CHEQUE*",
+     "giro postal o cheque de caja."
+    ]
+   ]
+  },
+  {
+   "fondo": "oro",
+   "golpes": [
+    [
+     "DESDE TU *CUENTA*",
+     "Si pagas desde tu cuenta"
+    ],
+    [
+     "O CON *TARJETA*",
+     "o con tarjeta de ese país,"
+    ],
+    [
+     "*NO* LO LLEVA",
+     "no lo lleva."
+    ]
+   ]
+  },
+  {
+   "fondo": "azul",
+   "clip": {
+    "archivo": "../../2026-12-07/reels-voz/clips-06/b-centro-datos.mp4"
+   },
+   "visual": {
+    "tipo": "numero",
+    "valor": 6,
+    "prefijo": "+",
+    "sufijo": "%",
+    "color": "verde",
+    "pie": "envíos digitales"
+   },
+   "fuente": "Fuente: Inter-American Dialogue, vía EFE",
+   "golpes": [
+    [
+     "LO DIGITAL *CRECIÓ*",
+     "Eso empujó los envíos digitales:"
+    ],
+    [
+     "*6%* ESTE AÑO",
+     "crecieron seis por ciento, según Inter-American Dialogue."
+    ]
+   ]
+  },
+  {
+   "fondo": "rojo",
+   "golpes": [
+    [
+     "*OJO*",
+     "Ojo:"
+    ],
+    [
+     "DIGITAL NO SIEMPRE",
+     "digital no siempre"
+    ],
+    [
+     "ES *MÁS BARATO*",
+     "es más barato."
+    ]
+   ]
+  },
+  {
+   "fondo": "azul",
+   "clip": {
+    "archivo": "../../2026-12-07/reels-voz/clips-06/c-contadora-billetes.mp4",
+    "zoom": 1.35,
+    "espejo": true
+   },
+   "golpes": [
+    [
+     "*COMPARA*",
+     "Compara"
+    ],
+    [
+     "CUÁNTO *LLEGA*",
+     "cuánto llega antes de enviar."
+    ]
+   ]
+  },
+  {
+   "fondo": "oro",
+   "visual": {
+    "tipo": "pregunta"
+   },
+   "golpes": [
+    [
+     "¿TÚ CÓMO *ENVÍAS?*",
+     "¿Tú cómo envías:"
+    ],
+    [
+     "¿EFECTIVO O *APP?*",
+     "efectivo o aplicación?"
+    ],
+    [
+     "*COMÉNTALO*",
+     "Coméntalo."
+    ]
+   ]
+  }
+ ]
+}

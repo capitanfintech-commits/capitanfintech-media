@@ -1,0 +1,48 @@
+[
+  {
+    "tipo": "portada",
+    "antetitulo": "Remesas",
+    "titulo": "Mandas $200. No llegan $200.",
+    "tam": 96,
+    "sub": "Lo que se queda en el camino cuando envías dinero a tu familia, y cómo verlo antes de pagar."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "El costo tiene dos partes",
+    "cuerpo": "La comisión: lo que te cobran por el envío. Esa la ves.\n\nEl tipo de cambio: a cuánto te convierten los dólares. Ahí suele esconderse el resto.",
+    "nota": "«Cero comisión» no significa gratis."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "Cuánto se queda en promedio",
+    "cuerpo": "Según el Banco Mundial, enviar 200 dólares cuesta en promedio 6,36% en el mundo.\n\nSon casi 13 dólares que no llegan.",
+    "nota": "Promedio global del tercer trimestre de 2025."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "Digital o en ventanilla",
+    "cuerpo": "El mismo informe separa dos mundos:\n\nEnvío digital: 4,59% en promedio.\n\nEnvío no digital: 7,30% en promedio.",
+    "nota": "Son promedios mundiales. Tu ruta puede costar más o menos."
+  },
+  {
+    "tipo": "texto",
+    "titulo": "Si pagas en efectivo desde Estados Unidos",
+    "cuerpo": "Desde enero de 2026 hay un impuesto de 1% a las remesas pagadas con efectivo, giro postal o cheque de caja.\n\nLas que se pagan desde una cuenta bancaria o una tarjeta de ese país no lo llevan."
+  },
+  {
+    "tipo": "lista",
+    "titulo": "Antes de enviar, compara",
+    "items": [
+      "Cuánto recibe tu familia al final",
+      "La comisión y el tipo de cambio juntos, no por separado",
+      "Cuánto tarda y dónde se retira",
+      "Que te den un recibo para rastrearlo"
+    ]
+  },
+  {
+    "tipo": "cierre",
+    "titulo": "¿Cuánto te cobran?",
+    "cuerpo": "Cuéntalo en los comentarios. El miércoles comparo las formas de mandar dinero, con sus riesgos.",
+    "accion": "GUARDA ESTA PUBLICACIÓN"
+  }
+]

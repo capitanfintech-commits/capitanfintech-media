@@ -1,0 +1,148 @@
+{
+ "formato": 2,
+ "etiqueta": "Tecnología y empleo",
+ "voz_id": "es-MX-JorgeNeural",
+ "voz_ritmo": "+15%",
+ "escenas": [
+  {
+   "fondo": "rojo",
+   "clip": {
+    "archivo": "../../2026-12-07/reels-voz/clips-06/a-pantallas-rojo.mp4"
+   },
+   "golpes": [
+    [
+     "TU EMPRESA *CRECE*",
+     "Tu empresa puede crecer"
+    ],
+    [
+     "Y AUN ASÍ *DESPEDIRTE*",
+     "y aun así despedirte."
+    ]
+   ]
+  },
+  {
+   "fondo": "negro",
+   "visual": {
+    "tipo": "numero",
+    "valor": 400,
+    "color": "rojo",
+    "pie": "empleos"
+   },
+   "fuente": "Fuente: AFP, 9 de diciembre de 2026",
+   "golpes": [
+    [
+     "*SPOTIFY* RECORTA",
+     "Spotify anunció que recorta"
+    ],
+    [
+     "UNOS *400 EMPLEOS*",
+     "unos cuatrocientos empleos,"
+    ],
+    [
+     "EL *5%*",
+     "el cinco por ciento de su plantilla."
+    ]
+   ]
+  },
+  {
+   "fondo": "azul",
+   "visual": {
+    "tipo": "grafica",
+    "dir": "sube"
+   },
+   "fuente": "Fuente: resultados del 3.er trimestre de 2026, vía AFP",
+   "golpes": [
+    [
+     "INGRESOS: *+16%*",
+     "Y sus ingresos venían subiendo dieciséis por ciento"
+    ],
+    [
+     "EN UN *AÑO*",
+     "en un año."
+    ]
+   ]
+  },
+  {
+   "fondo": "oro",
+   "golpes": [
+    [
+     "NO CULPÓ A *LA IA*",
+     "La empresa no culpó a la inteligencia artificial."
+    ],
+    [
+     "HABLÓ DE *REORGANIZARSE*",
+     "Habló de reorganizarse."
+    ]
+   ]
+  },
+  {
+   "fondo": "azul",
+   "clip": {
+    "archivo": "../../2026-12-07/reels-voz/clips-06/b-centro-datos.mp4",
+    "zoom": 1.2
+   },
+   "fuente": "Según un analista citado por AFP",
+   "golpes": [
+    [
+     "PERO UN *ANALISTA*",
+     "Pero un analista citado por AFP"
+    ],
+    [
+     "VE *MÁS CON MENOS*",
+     "dice que con IA puede hacer más con menos gente."
+    ]
+   ]
+  },
+  {
+   "fondo": "rojo",
+   "golpes": [
+    [
+     "UN SOLO *SUELDO*",
+     "Depender de un solo sueldo"
+    ],
+    [
+     "TAMBIÉN ES *RIESGO*",
+     "también es un riesgo."
+    ]
+   ]
+  },
+  {
+   "fondo": "azul",
+   "clip": {
+    "archivo": "../../2026-12-07/reels-voz/clips-06/d-laptop-noche.mp4",
+    "zoom": 1.2,
+    "espejo": true
+   },
+   "golpes": [
+    [
+     "LO QUE *SABES HACER*",
+     "Lo que sabes hacer"
+    ],
+    [
+     "SE VA *CONTIGO*",
+     "se va contigo."
+    ]
+   ]
+  },
+  {
+   "fondo": "oro",
+   "visual": {
+    "tipo": "pregunta"
+   },
+   "golpes": [
+    [
+     "¿TU INGRESO DEPENDE",
+     "¿Tu ingreso depende"
+    ],
+    [
+     "DE *UN SOLO SITIO?*",
+     "de un solo sitio?"
+    ],
+    [
+     "*COMÉNTALO*",
+     "Coméntalo."
+    ]
+   ]
+  }
+ ]
+}
