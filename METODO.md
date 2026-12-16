@@ -1,5 +1,12 @@
 # Método de contenido de Capitán Fintech
 
+> **DECISIONES DEL DUEÑO, 16 de diciembre de 2026 (mandan sobre todo lo demás de este documento):**
+> 1. **Se acabaron los carruseles.** No se produce ni se programa ningún carrusel nuevo. En Instagram solo reels (y las historias del parte y de noticias). Los carruseles ya programados para la semana del 14 de diciembre se dejan como están.
+> 2. **El dueño revisa todo antes de que se publique.** Ningún reel ni post de X nuevo se programa sin su visto bueno expreso. Lo que se prepare se deja listo y se le presenta para aprobación.
+> 3. **Semana del 21 de diciembre: serie sobre USDT y P2P** (qué es, mercado P2P, marco jurídico venezolano y global, beneficios y desventajas, diferencia entre divisas y criptoactivos). Se prepara en la conversación principal con el dueño, no en la tarea semanal.
+> 4. **Nunca se publica la tasa del dólar paralelo ni del USDT en bolívares, ni se enseña a evadir controles.** En 2025 hubo detenidos en Venezuela por difundir esas tasas en Instagram. El contenido legal es educativo, cita la norma, y no es asesoría jurídica.
+
+
 Guía para preparar y programar cada semana el contenido de @capitanfintech en Instagram y X.
 
 ## La marca
