@@ -750,7 +750,10 @@ def main():
                           "-pix_fmt", "yuv420p", video], stdin=subprocess.PIPE)
     n = int(m.total * FPS)
     for i in range(n):
-        p.stdin.write(bytes(m.cuadro(i / FPS).get_data()))
+        surf = m.cuadro(i / FPS)
+        surf.flush()
+        p.stdin.write(bytes(surf.get_data()))
+        surf.finish()
     p.stdin.close()
     p.wait()
     parcial = salida + ".parcial.mp4"
