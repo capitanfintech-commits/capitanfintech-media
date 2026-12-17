@@ -35,7 +35,7 @@ jobs:
             salida="${guion%.json}.mp4"
             if [ ! -f "$salida" ]; then
               echo "Generando $salida"
-              python3 reel_voz.py "$guion" "$salida"
+              python3 -u -X faulthandler reel_voz.py "$guion" "$salida"
             fi
           done
       - name: Guardar los videos
