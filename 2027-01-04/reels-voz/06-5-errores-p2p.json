@@ -1,0 +1,67 @@
+{
+ "formato": 3,
+ "mundo": "camino",
+ "voz_id": "es-MX-JorgeNeural",
+ "voz_ritmo": "+8%",
+ "moneda": "P2P",
+ "serie": "EL USDT NO ES UNA DIVISA · 6/7",
+ "cierre": [
+  "GUÁRDALO",
+  "REVÍSALO ANTES DE OPERAR"
+ ],
+ "frases": [
+  {
+   "texto": "5 errores que convierten tu P2P en un problema.",
+   "voz": "Cinco errores que convierten tu pe dos pe en un problema.",
+   "parada": {
+    "t": "5 ERRORES",
+    "c": "rojo"
+   }
+  },
+  {
+   "texto": "Uno: aceptar pagos de terceros. Puede ser una estafa, y el bloqueado eres tú.",
+   "parada": {
+    "t": "1 · PAGOS DE TERCEROS",
+    "c": "rojo"
+   }
+  },
+  {
+   "texto": "Dos: mover dinero ajeno. Ahí empiezas a intermediar.",
+   "parada": {
+    "t": "2 · DINERO AJENO",
+    "c": "rojo"
+   }
+  },
+  {
+   "texto": "Tres: publicar tasas.",
+   "parada": {
+    "t": "3 · PUBLICAR TASAS",
+    "c": "rojo"
+   }
+  },
+  {
+   "texto": "Cuatro: crecer como negocio sin ningún registro.",
+   "parada": {
+    "t": "4 · SIN REGISTRO",
+    "c": "rojo"
+   }
+  },
+  {
+   "texto": "Cinco: no guardar comprobantes. Tu respaldo es tu defensa.",
+   "parada": {
+    "t": "5 · SIN COMPROBANTES",
+    "c": "rojo"
+   }
+  },
+  {
+   "texto": "¿Cuál estás cometiendo?",
+   "parada": {
+    "t": "¿CUÁL ES EL TUYO?",
+    "c": "oro"
+   }
+  },
+  {
+   "texto": "Guárdalo y revísalo antes de tu próxima operación."
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "formato": 3,
+ "mundo": "camino",
+ "voz_id": "es-MX-JorgeNeural",
+ "voz_ritmo": "+8%",
+ "moneda": "P2P",
+ "serie": "EL USDT NO ES UNA DIVISA · 3/7",
+ "cierre": [
+  "GUÁRDALO",
+  "MAÑANA: ¿ERES CAMBISTA?"
+ ],
+ "frases": [
+  {
+   "texto": "¿Crees que hacer P2P es vender USDT?",
+   "voz": "¿Crees que hacer pe dos pe es vender U ese de te?",
+   "parada": {
+    "t": "P2P = USDT",
+    "c": "rojo",
+    "tachar": true
+   }
+  },
+  {
+   "texto": "No. P2P significa de persona a persona.",
+   "voz": "No. Pe dos pe significa de persona a persona.",
+   "parada": {
+    "t": "PERSONA A PERSONA",
+    "c": "hielo"
+   }
+  },
+  {
+   "texto": "Dos personas acuerdan el precio y se pagan entre ellas.",
+   "parada": {
+    "t": "TRATO DIRECTO",
+    "c": "hielo"
+   }
+  },
+  {
+   "texto": "Y se hace con muchos criptoactivos: bitcoin, ether, USDT y otros.",
+   "voz": "Y se hace con muchos criptoactivos: bitcoin, éter, U ese de te y otros.",
+   "parada": {
+    "t": "BITCOIN · ETHER · USDT",
+    "c": "oro",
+    "s": "y otros criptoactivos"
+   }
+  },
+  {
+   "texto": "Por eso la pregunta legal no es qué moneda usas.",
+   "parada": {
+    "t": "¿QUÉ MONEDA?",
+    "c": "blanco",
+    "tachar": true
+   }
+  },
+  {
+   "texto": "Es qué estás haciendo:",
+   "parada": {
+    "t": "¿QUÉ HACES?",
+    "c": "oro"
+   }
+  },
+  {
+   "texto": "¿operas con lo tuyo, o mueves dinero de otros? Ahí está la línea.",
+   "parada": {
+    "t": "¿LO TUYO O LO AJENO?",
+    "c": "rojo"
+   }
+  },
+  {
+   "texto": "Mañana: qué dice la ley sobre eso."
+  }
+ ]
+}

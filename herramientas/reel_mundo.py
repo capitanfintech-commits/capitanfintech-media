@@ -586,7 +586,7 @@ class Mundo:
 
     def subtitulo(self, cr, t):
         for gr, ini, fin, fi in self.pal:
-            if ini - 0.05 <= t < fin and fi < 7:
+            if ini - 0.05 <= t < fin and fi < len(self.frases) - 1:
                 cr.select_font_face("Poppins Black")
                 tam = 86 if fi == 0 else 70
                 cr.set_font_size(tam)
@@ -607,7 +607,7 @@ class Mundo:
                 return
 
     def cierre(self, cr, t):
-        dt = t - self.c[7]
+        dt = t - self.c[-1]
         if dt < 0:
             return
         a1 = rebote(dt / 0.5)
@@ -615,11 +615,17 @@ class Mundo:
         cr.save()
         cr.translate(CX, 400)
         cr.scale(a1, a1)
-        self.texto(cr, l1, 0, 0, 104, ORO, alfa=clamp(dt / 0.2), borde=16)
+        cr.select_font_face("Poppins Black")
+        cr.set_font_size(104)
+        t1 = min(104, 104 * 960 / max(1, cr.text_extents(l1)[4]))
+        self.texto(cr, l1, 0, 0, t1, ORO, alfa=clamp(dt / 0.2), borde=t1 * 0.15)
         cr.restore()
         if dt > 0.55:
             a2 = fuera((dt - 0.55) / 0.4)
-            self.texto(cr, l2, CX, 505 + (1 - a2) * 20, 66, BLANCO, alfa=a2, borde=11)
+            cr.select_font_face("Poppins Black")
+            cr.set_font_size(66)
+            t2 = min(66, 66 * 960 / max(1, cr.text_extents(l2)[4]))
+            self.texto(cr, l2, CX, 505 + (1 - a2) * 20, t2, BLANCO, alfa=a2, borde=t2 * 0.17)
 
     def sonidos(self):
         out = [(self.sal, 392, 0.5, 0.10)]
@@ -1039,7 +1045,323 @@ class Reloj(Mundo):
         return surf
 
 
-MUNDOS = {"arbol": Mundo, "reloj": Reloj}
+VERDE = (0.25, 0.80, 0.48)
+COLS = {"oro": ORO, "rojo": ROJO, "hielo": HIELO, "blanco": BLANCO, "verde": VERDE}
+HOR, FOC, YCAM = 1040, 900.0, 1.75
+
+
+class Camino(Mundo):
+    """Mundo "camino": una carretera de noche. La cámara avanza sin cortes detrás de una moneda
+    y cada frase con "parada" es un pórtico que se enciende al llegar. La última frase es el cierre."""
+    COLA = 2.2
+
+    def __init__(self, g):
+        self.g = g
+        self.frases = g["frases"]
+        rnd = random.Random(g.get("semilla", 5))
+        self.estrellas = [(rnd.random() * W, rnd.random() * (HOR - 60), 0.8 + rnd.random() * 2.2, rnd.random() * 6.28)
+                          for _ in range(150)]
+        self.palmas = [(rnd.choice((-1, 1)) * (6.5 + rnd.random() * 9), 6 + i * 7.5 + rnd.random() * 4,
+                        4.5 + rnd.random() * 3.5, rnd.random() * 6.28) for i in range(60)]
+        self.montes = [(i * 90 + rnd.random() * 40, 60 + rnd.random() * 120, 220 + rnd.random() * 260) for i in range(16)]
+
+    def plan(self):
+        c = self.c
+        z, self.paradas, claves = 0.0, [], [(0.0, 8.0)]
+        for i, f in enumerate(self.frases[:-1]):
+            p = f.get("parada")
+            if p:
+                z += 30.0
+                lleg = c[i] + (0.05 if i == 0 else 0.3)
+                self.paradas.append((z, lleg, p))
+                claves.append((lleg, z - 7.3))
+                fin = c[i + 1] - 0.75
+                if fin > lleg + 0.3:
+                    claves.append((fin, z - 7.3 + min(1.0, 0.35 * (fin - lleg))))
+            else:
+                z += 14.0
+        claves.append((self.c[-1] + 0.4, z + 14.0))
+        claves.append((self.total + 0.5, z + 14.0 + 7.0 * (self.total - self.c[-1])))
+        self.zc = claves
+        self.sal = None
+        self.lleg = [p[1] for p in self.paradas]
+        self.estrella = c[-1] + 0.1
+
+    def sonidos(self):
+        notas = (523.25, 587.33, 659.25, 783.99, 880.0, 987.77, 1046.5, 1174.7)
+        out = [(t0, notas[i % 8], 1.0, 0.13) for i, t0 in enumerate(self.lleg)]
+        out += [(self.estrella + j * 0.09, f, 1.3, 0.10) for j, f in enumerate((1046.5, 1318.5, 1568.0, 2093.0))]
+        return out
+
+    def zcam(self, t):
+        k = self.zc
+        for i in range(len(k) - 1):
+            if t <= k[i + 1][0]:
+                u = (t - k[i][0]) / max(1e-6, k[i + 1][0] - k[i][0])
+                lento = (k[i + 1][1] - k[i][1]) < 4
+                u = clamp(u) if lento else sm(u)
+                return k[i][1] + (k[i + 1][1] - k[i][1]) * u
+        return k[-1][1]
+
+    def p(self, x, y, z):
+        dz = z - self.zc_
+        if dz < 0.35:
+            return None
+        k = FOC / dz
+        return CX + (x - self.xc_) * k, HOR - (y - YCAM) * k, k
+
+    def fondo(self, cr, t):
+        g = cairo.LinearGradient(0, 0, 0, HOR)
+        g.add_color_stop_rgb(0, 0.004, 0.04, 0.09)
+        g.add_color_stop_rgb(0.7, 0.03, 0.15, 0.28)
+        g.add_color_stop_rgb(1, 0.16, 0.30, 0.42)
+        cr.set_source(g)
+        cr.rectangle(0, 0, W, HOR + 2)
+        cr.fill()
+        for (x, y, r, f) in self.estrellas:
+            cr.set_source_rgba(1, 1, 0.95, 0.4 + 0.4 * math.sin(t * 2.2 + f))
+            cr.arc((x - self.xc_ * 6) % W, y, r, 0, 6.2832)
+            cr.fill()
+        self.brillo(cr, CX - self.xc_ * 30, HOR, 620, (0.95, 0.75, 0.35), 0.30)
+        cr.set_source_rgb(0.02, 0.09, 0.16)
+        des = (self.zc_ * 0.6 + self.xc_ * 20) % 1440
+        for (x, alto, ancho) in self.montes:
+            xx = (x * 1.0 - des) % 1440 - 180
+            cr.move_to(xx - ancho / 2, HOR + 2)
+            cr.curve_to(xx - ancho / 4, HOR - alto, xx + ancho / 4, HOR - alto, xx + ancho / 2, HOR + 2)
+            cr.fill()
+        # suelo
+        g = cairo.LinearGradient(0, HOR, 0, H)
+        g.add_color_stop_rgb(0, 0.03, 0.12, 0.14)
+        g.add_color_stop_rgb(1, 0.02, 0.07, 0.09)
+        cr.set_source(g)
+        cr.rectangle(0, HOR, W, H - HOR)
+        cr.fill()
+
+    def carretera(self, cr, t):
+        zc = self.zc_
+        a, b = self.p(-3.6, 0, zc + 0.45), self.p(3.6, 0, zc + 0.45)
+        c2, d = self.p(3.6, 0, zc + 600), self.p(-3.6, 0, zc + 600)
+        cr.move_to(a[0], a[1])
+        cr.line_to(b[0], b[1])
+        cr.line_to(c2[0], c2[1])
+        cr.line_to(d[0], d[1])
+        cr.close_path()
+        g = cairo.LinearGradient(0, HOR, 0, H)
+        g.add_color_stop_rgb(0, 0.10, 0.14, 0.20)
+        g.add_color_stop_rgb(1, 0.05, 0.07, 0.11)
+        cr.set_source(g)
+        cr.fill()
+        for lado in (-3.3, 3.3):
+            q0, q1 = self.p(lado, 0, zc + 0.45), self.p(lado, 0, zc + 600)
+            q2, q3 = self.p(lado + 0.16, 0, zc + 600), self.p(lado + 0.16, 0, zc + 0.45)
+            cr.move_to(q0[0], q0[1])
+            cr.line_to(q1[0], q1[1])
+            cr.line_to(q2[0], q2[1])
+            cr.line_to(q3[0], q3[1])
+            cr.close_path()
+            cr.set_source_rgba(BLANCO[0], BLANCO[1], BLANCO[2], 0.75)
+            cr.fill()
+        z0 = math.floor(zc / 6.0) * 6.0
+        for j in range(40):
+            za = z0 + j * 6.0
+            pa, pb = self.p(-0.11, 0, max(za, zc + 0.45)), self.p(0.11, 0, za + 2.6)
+            if za + 2.6 < zc + 0.5 or pa is None or pb is None:
+                continue
+            pc, pd = self.p(0.11, 0, max(za, zc + 0.45)), self.p(-0.11, 0, za + 2.6)
+            cr.move_to(pa[0], pa[1])
+            cr.line_to(pc[0], pc[1])
+            cr.line_to(pb[0], pb[1])
+            cr.line_to(pd[0], pd[1])
+            cr.close_path()
+            cr.set_source_rgba(ORO[0], ORO[1], ORO[2], 0.95)
+            cr.fill()
+
+    def objetos(self, cr, t):
+        """Palmas, faroles y pórticos, de lejos a cerca."""
+        zc = self.zc_
+        lista = []
+        for (x, z, h, f) in self.palmas:
+            zz = z + math.floor((zc - z + 440) / 450) * 450 if z < zc + 0.5 else z
+            if zc + 0.6 < zz < zc + 260:
+                lista.append((zz, "palma", (x, h, f)))
+        z0 = math.floor(zc / 15.0) * 15.0
+        for j in range(18):
+            zz = z0 + j * 15.0 + 7.5
+            if zz > zc + 0.6:
+                lista.append((zz, "farol", (-5.0,)))
+                lista.append((zz, "farol", (5.0,)))
+        for idx, (z, lleg, pd) in enumerate(self.paradas):
+            if zc + 1.0 < z < zc + 230:
+                lista.append((z, "portico", (idx, lleg, pd)))
+        for zz, tipo, d in sorted(lista, key=lambda q: -q[0]):
+            nie = clamp((zz - zc - 40) / 180)
+            if tipo == "palma":
+                x, h, f = d
+                b, tp = self.p(x, 0, zz), self.p(x + 0.5 * math.sin(f), h, zz)
+                k = b[2]
+                cr.set_source_rgb(*mix((0.02, 0.10, 0.11), (0.05, 0.16, 0.24), nie))
+                cr.set_line_width(max(1.5, 0.22 * k))
+                cr.set_line_cap(cairo.LINE_CAP_ROUND)
+                cr.move_to(b[0], b[1])
+                cr.curve_to(b[0], (b[1] + tp[1]) / 2, tp[0], (b[1] + tp[1]) / 2, tp[0], tp[1])
+                cr.stroke()
+                cr.set_line_width(max(1.5, 0.16 * k))
+                for j in range(7):
+                    an = -2.7 + j * 0.38 + 0.08 * math.sin(t * 1.3 + f + j)
+                    L = 2.3 * k
+                    cr.move_to(tp[0], tp[1])
+                    cr.curve_to(tp[0] + math.cos(an) * L * 0.5, tp[1] + math.sin(an) * L * 0.6 - 0.2 * k,
+                                tp[0] + math.cos(an) * L * 0.9, tp[1] + math.sin(an) * L * 0.5,
+                                tp[0] + math.cos(an) * L, tp[1] + math.sin(an) * L * 0.2 + 0.9 * k)
+                    cr.stroke()
+            elif tipo == "farol":
+                x = d[0]
+                b, tp = self.p(x, 0, zz), self.p(x, 5.2, zz)
+                k = b[2]
+                cr.set_source_rgb(*mix((0.10, 0.13, 0.17), (0.07, 0.16, 0.24), nie))
+                cr.set_line_width(max(1.2, 0.12 * k))
+                cr.move_to(b[0], b[1])
+                cr.line_to(tp[0], tp[1])
+                br = self.p(x - math.copysign(1.2, x), 5.2, zz)
+                cr.line_to(br[0], br[1])
+                cr.stroke()
+                self.brillo(cr, br[0], br[1], 1.5 * k, (1, 0.85, 0.5), 0.8 * (1 - 0.6 * nie))
+                cr.set_source_rgba(1, 0.97, 0.85, 1 - 0.5 * nie)
+                cr.arc(br[0], br[1], max(1.2, 0.13 * k), 0, 6.2832)
+                cr.fill()
+            else:
+                self.portico(cr, t, zz, *d, nie)
+
+    def portico(self, cr, t, z, idx, lleg, pd, nie):
+        col = COLS.get(pd.get("c", "oro"), ORO)
+        luz = clamp((t - lleg + 0.05) / 0.25)
+        c0 = self.p(0, 4.45, z)
+        k = c0[2]
+        golpe = 1.0
+        dt = t - lleg
+        if 0 <= dt < 0.5:
+            golpe = 1 + 0.10 * math.sin(math.pi * dt / 0.5) * (1 - dt / 0.5)
+        # postes y viga
+        cr.set_source_rgb(*mix((0.16, 0.19, 0.24), (0.07, 0.16, 0.24), nie))
+        for x in (-3.9, 3.9):
+            b, tp = self.p(x, 0, z), self.p(x, 6.2, z)
+            cr.rectangle(b[0] - 0.14 * k, tp[1], 0.28 * k, b[1] - tp[1])
+            cr.fill()
+        va, vb = self.p(-3.9, 6.2, z), self.p(3.9, 6.2, z)
+        cr.rectangle(va[0], va[1], vb[0] - va[0], 0.22 * k)
+        cr.fill()
+        w, h = 7.0 * k * golpe, 2.9 * k * golpe
+        x0, y0 = c0[0] - w / 2, c0[1] - h / 2
+        if luz > 0:
+            self.brillo(cr, c0[0], c0[1], w * 0.85, col, 0.38 * luz * (1 - nie))
+        self.redondo(cr, x0, y0, w, h, h * 0.13)
+        base = mix((0.03, 0.10, 0.17), (0.02, 0.13, 0.24), luz)
+        cr.set_source_rgb(*mix(base, (0.05, 0.14, 0.22), nie))
+        cr.fill_preserve()
+        cr.set_source_rgba(*mix((0.35, 0.40, 0.46), col, luz), 1)
+        cr.set_line_width(max(1.5, 0.13 * k))
+        cr.stroke()
+        if k < 9:
+            return
+        al = (0.35 + 0.65 * luz) * (1 - 0.8 * nie)
+        tx, sub = pd["t"], pd.get("s")
+        cr.select_font_face("Poppins Black")
+        tam = h * (0.36 if sub else 0.44)
+        cr.set_font_size(tam)
+        ancho = cr.text_extents(tx)[4]
+        if ancho > w * 0.88:
+            tam *= w * 0.88 / ancho
+        cy = c0[1] + tam * 0.36 - (h * 0.14 if sub else 0)
+        self.texto(cr, tx, c0[0], cy, tam, mix(BLANCO, col, 0.0) if luz < 0.5 else BLANCO, alfa=al)
+        if pd.get("tachar") and luz > 0.5:
+            u = fuera((t - lleg - 0.25) / 0.3)
+            cr.set_source_rgba(ROJO[0], ROJO[1], ROJO[2], 1)
+            cr.set_line_width(tam * 0.14)
+            cr.set_line_cap(cairo.LINE_CAP_ROUND)
+            cr.move_to(c0[0] - w * 0.40, cy - tam * 0.05)
+            cr.line_to(c0[0] - w * 0.40 + w * 0.80 * u, cy - tam * 0.62)
+            cr.stroke()
+        if sub:
+            ts = h * 0.17
+            cr.select_font_face("Poppins Medium")
+            cr.set_font_size(ts)
+            an2 = cr.text_extents(sub)[4]
+            if an2 > w * 0.9:
+                ts *= w * 0.9 / an2
+            self.texto(cr, sub, c0[0], c0[1] + h * 0.33, ts, col, fam="Poppins Medium", alfa=al)
+
+    def moneda(self, cr, t):
+        zc = self.zc_
+        # se adelanta al viajar y espera bajo el pórtico al llegar
+        dz = 6.3
+        sig = [p for p in self.paradas if p[0] > zc + 3]
+        if sig:
+            dz = min(6.3, max(4.4, sig[0][0] - zc - 2.9))
+        x = 0.55 * math.sin(t * 1.15)
+        y = 1.05 + 0.16 * math.sin(t * 3.4)
+        q = self.p(x, y, zc + dz)
+        k = q[2]
+        r = 0.78 * k
+        s0 = self.p(x, 0.02, zc + dz)
+        cr.save()
+        cr.translate(s0[0], s0[1])
+        cr.scale(1, 0.22)
+        self.brillo(cr, 0, 0, r * 1.5, (0, 0, 0), 0.7)
+        cr.restore()
+        self.brillo(cr, q[0], q[1], r * 2.4, ORO, 0.45)
+        giro = math.cos(t * 2.4)
+        cr.save()
+        cr.translate(q[0], q[1])
+        cr.scale(max(0.08, abs(giro)), 1)
+        cr.set_source_rgb(*mix(ORO, (0, 0, 0), 0.35))
+        cr.arc(r * 0.10, 0, r, 0, 6.2832)
+        cr.fill()
+        g = cairo.RadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r)
+        g.add_color_stop_rgb(0, *mix(ORO, (1, 1, 1), 0.65))
+        g.add_color_stop_rgb(0.6, *ORO)
+        g.add_color_stop_rgb(1, *mix(ORO, (0, 0, 0), 0.3))
+        cr.set_source(g)
+        cr.arc(0, 0, r, 0, 6.2832)
+        cr.fill()
+        cr.set_source_rgba(AZUL[0], AZUL[1], AZUL[2], 0.55)
+        cr.set_line_width(r * 0.06)
+        cr.arc(0, 0, r * 0.82, 0, 6.2832)
+        cr.stroke()
+        if abs(giro) > 0.25:
+            nom = self.g.get("moneda", "USDT")
+            tam = r * (0.52 if len(nom) > 3 else 0.66)
+            self.texto(cr, nom, 0, tam * 0.36, tam, AZUL)
+        cr.restore()
+
+    def cuadro(self, t):
+        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+        cr = cairo.Context(surf)
+        self.zc_ = self.zcam(t)
+        self.xc_ = 0.35 * math.sin(t * 0.55)
+        self.fondo(cr, t)
+        self.carretera(cr, t)
+        self.objetos(cr, t)
+        self.moneda(cr, t)
+        g = cairo.LinearGradient(0, 0, 0, 640)
+        g.add_color_stop_rgba(0, 0, 0.03, 0.07, 0.65)
+        g.add_color_stop_rgba(1, 0, 0.03, 0.07, 0)
+        cr.set_source(g)
+        cr.rectangle(0, 0, W, 640)
+        cr.fill()
+        serie = self.g.get("serie")
+        if serie:
+            self.texto(cr, serie, CX, 312, 34, ORO, fam="Poppins Medium", alfa=0.92 * clamp(t / 0.5), borde=6)
+        self.subtitulo(cr, t)
+        self.cierre(cr, t)
+        ent = clamp(t / 0.2)
+        if ent < 1:
+            cr.set_source_rgba(AZUL[0], AZUL[1], AZUL[2], 1 - ent)
+            cr.paint()
+        return surf
+
+
+MUNDOS = {"arbol": Mundo, "reloj": Reloj, "camino": Camino}
 
 
 
@@ -1126,6 +1448,9 @@ def main():
             [0.3, m.c[0] + 1.2, m.c[1] + 0.2, m.lleg[0] + 0.7, m.lleg[1] - 0.5, m.lleg[1] + 0.7, m.c[3] + 0.8,
              m.lleg[2] + 0.7, m.c[5] + 1.2, m.c[6] + 0.5, m.c[6] + 1.4, m.estrella - 0.2, m.estrella + 0.2, m.estrella + 0.9,
              m.estrella + 1.8, m.total - 0.3]
+        if g.get("mundo") == "camino" and "--muestras" == sys.argv[-1]:
+            ts = [0.25] + [x + 0.6 for x in m.lleg] + [m.c[-1] + 0.9, m.total - 0.2]
+            ts += [(m.lleg[1] + m.lleg[2]) / 2 + 0.6]
         for i, t in enumerate(ts):
             m.cuadro(t).write_to_png(os.path.join(salida, f"m{i:02d}.png"))
         print("total", round(m.total, 2), "cues", [round(x, 2) for x in m.c])

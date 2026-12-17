@@ -1,0 +1,67 @@
+{
+ "formato": 3,
+ "mundo": "camino",
+ "voz_id": "es-MX-JorgeNeural",
+ "voz_ritmo": "+8%",
+ "moneda": "USDT",
+ "serie": "EL USDT NO ES UNA DIVISA · 7/7",
+ "cierre": [
+  "FINTECH ARMY",
+  "SÍGUENOS PARA LA PRÓXIMA SERIE"
+ ],
+ "frases": [
+  {
+   "texto": "El USDT en tu teléfono: lo que ganas y lo que arriesgas.",
+   "voz": "El U ese de te en tu teléfono: lo que ganas y lo que arriesgas.",
+   "parada": {
+    "t": "GANAS · ARRIESGAS",
+    "c": "oro"
+   }
+  },
+  {
+   "texto": "Ganas rapidez: el dinero puede llegar del exterior en minutos.",
+   "parada": {
+    "t": "RAPIDEZ",
+    "c": "verde",
+    "s": "puede llegar en minutos"
+   }
+  },
+  {
+   "texto": "Ganas acceso: operas a cualquier hora, desde el teléfono.",
+   "parada": {
+    "t": "ACCESO",
+    "c": "verde",
+    "s": "a cualquier hora"
+   }
+  },
+  {
+   "texto": "Pero quien lo usa bien conoce el otro lado."
+  },
+  {
+   "texto": "No es un dólar del banco: depende de una empresa que puede congelar fondos.",
+   "parada": {
+    "t": "PUEDEN CONGELARLO",
+    "c": "rojo",
+    "s": "depende de una empresa privada"
+   }
+  },
+  {
+   "texto": "Y en el P2P hay estafas y cuentas bloqueadas.",
+   "voz": "Y en el pe dos pe hay estafas y cuentas bloqueadas.",
+   "parada": {
+    "t": "ESTAFAS Y BLOQUEOS",
+    "c": "rojo"
+   }
+  },
+  {
+   "texto": "La diferencia está en conocer las reglas. De eso fue esta serie.",
+   "parada": {
+    "t": "CONOCE LAS REGLAS",
+    "c": "oro"
+   }
+  },
+  {
+   "texto": "Síguenos, Fintech Army."
+  }
+ ]
+}

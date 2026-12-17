@@ -1,0 +1,73 @@
+{
+ "formato": 3,
+ "mundo": "camino",
+ "voz_id": "es-MX-JorgeNeural",
+ "voz_ritmo": "+8%",
+ "moneda": "USDT",
+ "serie": "EL USDT NO ES UNA DIVISA · 2/7",
+ "cierre": [
+  "GUÁRDALO",
+  "MAÑANA: EL P2P NO ES SOLO USDT"
+ ],
+ "frases": [
+  {
+   "texto": "No es una opinión: es lo que dice la ley.",
+   "parada": {
+    "t": "LO DICE LA LEY",
+    "c": "oro"
+   }
+  },
+  {
+   "texto": "Venezuela tiene desde 2019 un decreto y un regulador propios para los criptoactivos.",
+   "voz": "Venezuela tiene desde dos mil diecinueve un decreto y un regulador propios para los criptoactivos.",
+   "parada": {
+    "t": "VENEZUELA",
+    "c": "hielo",
+    "s": "Decreto de criptoactivos, 2019"
+   }
+  },
+  {
+   "texto": "Europa tiene su reglamento MiCA.",
+   "voz": "Europa tiene su reglamento Mica.",
+   "parada": {
+    "t": "EUROPA",
+    "c": "hielo",
+    "s": "Reglamento MiCA"
+   }
+  },
+  {
+   "texto": "Estados Unidos aprobó la Ley GENIUS en 2025.",
+   "voz": "Estados Unidos aprobó la Ley Yinius en dos mil veinticinco.",
+   "parada": {
+    "t": "ESTADOS UNIDOS",
+    "c": "hielo",
+    "s": "Ley GENIUS, 2025"
+   }
+  },
+  {
+   "texto": "Brasil tiene su ley de activos virtuales.",
+   "parada": {
+    "t": "BRASIL",
+    "c": "hielo",
+    "s": "Ley de activos virtuales"
+   }
+  },
+  {
+   "texto": "Todos los tratan como una categoría propia.",
+   "parada": {
+    "t": "CATEGORÍA PROPIA",
+    "c": "oro"
+   }
+  },
+  {
+   "texto": "Por eso, llamar divisa a un criptoactivo es confundir los términos.",
+   "parada": {
+    "t": "NO ES UNA DIVISA",
+    "c": "rojo"
+   }
+  },
+  {
+   "texto": "Mañana: otra confusión común."
+  }
+ ]
+}

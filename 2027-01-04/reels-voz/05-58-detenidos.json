@@ -1,0 +1,68 @@
+{
+ "formato": 3,
+ "mundo": "camino",
+ "voz_id": "es-MX-JorgeNeural",
+ "voz_ritmo": "+8%",
+ "moneda": "USDT",
+ "serie": "EL USDT NO ES UNA DIVISA · 5/7",
+ "cierre": [
+  "ENVÍASELO",
+  "A QUIEN HAGA P2P"
+ ],
+ "frases": [
+  {
+   "texto": "58 detenidos. Ninguna condena firme conocida.",
+   "voz": "Cincuenta y ocho detenidos. Ninguna condena firme conocida.",
+   "parada": {
+    "t": "58 DETENIDOS",
+    "c": "rojo"
+   }
+  },
+  {
+   "texto": "Junio de 2025: el Ministerio Público los anuncia, en operativos contra el dólar paralelo.",
+   "voz": "Junio de dos mil veinticinco: el Ministerio Público los anuncia, en operativos contra el dólar paralelo.",
+   "parada": {
+    "t": "JUNIO DE 2025",
+    "c": "hielo",
+    "s": "anuncio del Ministerio Público"
+   }
+  },
+  {
+   "texto": "Los señalaron de venta ilegal de divisas y captación indebida.",
+   "parada": {
+    "t": "LA ACUSACIÓN",
+    "c": "blanco",
+    "s": "venta ilegal de divisas"
+   }
+  },
+  {
+   "texto": "Son imputaciones, no condenas.",
+   "parada": {
+    "t": "IMPUTACIÓN ≠ CONDENA",
+    "c": "oro"
+   }
+  },
+  {
+   "texto": "Según la prensa, hubo quien pasó cerca de un año preso antes de salir.",
+   "parada": {
+    "t": "CERCA DE UN AÑO",
+    "c": "rojo",
+    "s": "preso antes de salir, según la prensa"
+   }
+  },
+  {
+   "texto": "Y aquí está el nudo:"
+  },
+  {
+   "texto": "la norma trata al USDT como criptoactivo, no como divisa. Confundirlos tiene un costo.",
+   "voz": "la norma trata al U ese de te como criptoactivo, no como divisa. Confundirlos tiene un costo.",
+   "parada": {
+    "t": "CRIPTOACTIVO, NO DIVISA",
+    "c": "oro"
+   }
+  },
+  {
+   "texto": "Envíaselo a quien haga P2P."
+  }
+ ]
+}

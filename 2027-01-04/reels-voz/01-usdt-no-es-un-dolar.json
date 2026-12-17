@@ -1,0 +1,69 @@
+{
+ "formato": 3,
+ "mundo": "camino",
+ "voz_id": "es-MX-JorgeNeural",
+ "voz_ritmo": "+8%",
+ "moneda": "USDT",
+ "serie": "EL USDT NO ES UNA DIVISA · 1/7",
+ "cierre": [
+  "SÍGUEME",
+  "MAÑANA: LO QUE DICE LA LEY"
+ ],
+ "frases": [
+  {
+   "texto": "Te dijeron que el USDT es un dólar digital.",
+   "parada": {
+    "t": "USDT = DÓLAR",
+    "c": "rojo",
+    "tachar": true
+   },
+   "voz": "Te dijeron que el U ese de te es un dólar digital."
+  },
+  {
+   "texto": "No lo es. Y confundirlos sale caro.",
+   "parada": {
+    "t": "NO LO ES",
+    "c": "rojo"
+   }
+  },
+  {
+   "texto": "El dólar es una divisa: la emite un Estado.",
+   "parada": {
+    "t": "DIVISA",
+    "s": "la emite un Estado",
+    "c": "hielo"
+   }
+  },
+  {
+   "texto": "El USDT es un criptoactivo: lo emite una empresa privada.",
+   "parada": {
+    "t": "CRIPTOACTIVO",
+    "s": "lo emite una empresa privada",
+    "c": "oro"
+   },
+   "voz": "El U ese de te es un criptoactivo: lo emite una empresa privada."
+  },
+  {
+   "texto": "Son dos cosas distintas, con normas distintas.",
+   "parada": {
+    "t": "DOS NORMAS",
+    "s": "y dos reguladores",
+    "c": "blanco"
+   }
+  },
+  {
+   "texto": "Pero aquí viene lo importante:"
+  },
+  {
+   "texto": "si haces P2P, esa diferencia es tu primera defensa.",
+   "voz": "si haces pe dos pe, esa diferencia es tu primera defensa.",
+   "parada": {
+    "t": "TU PRIMERA DEFENSA",
+    "c": "verde"
+   }
+  },
+  {
+   "texto": "Sígueme: mañana, lo que dice la ley."
+  }
+ ]
+}

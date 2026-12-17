@@ -1,0 +1,71 @@
+{
+ "formato": 3,
+ "mundo": "camino",
+ "voz_id": "es-MX-JorgeNeural",
+ "voz_ritmo": "+8%",
+ "moneda": "P2P",
+ "serie": "EL USDT NO ES UNA DIVISA · 4/7",
+ "cierre": [
+  "GUÁRDALO",
+  "INFORMACIÓN, NO ASESORÍA LEGAL"
+ ],
+ "frases": [
+  {
+   "texto": "¿Vender cripto por P2P te convierte en cambista?",
+   "voz": "¿Vender cripto por pe dos pe te convierte en cambista?",
+   "parada": {
+    "t": "¿CAMBISTA?",
+    "c": "rojo"
+   }
+  },
+  {
+   "texto": "Según la norma, no: vender un criptoactivo no es cambiar divisas.",
+   "parada": {
+    "t": "SEGÚN LA NORMA, NO",
+    "c": "verde"
+   }
+  },
+  {
+   "texto": "Lo rige el decreto de criptoactivos de 2019, no el régimen cambiario.",
+   "voz": "Lo rige el decreto de criptoactivos de dos mil diecinueve, no el régimen cambiario.",
+   "parada": {
+    "t": "DECRETO DE 2019",
+    "c": "hielo",
+    "s": "no el régimen cambiario"
+   }
+  },
+  {
+   "texto": "Y ese decreto no prohíbe comprar ni vender.",
+   "parada": {
+    "t": "NO LO PROHÍBE",
+    "c": "verde"
+   }
+  },
+  {
+   "texto": "Pero ojo con dos cosas.",
+   "parada": {
+    "t": "OJO",
+    "c": "rojo"
+   }
+  },
+  {
+   "texto": "Una: exige un registro que hoy no funciona con normalidad.",
+   "parada": {
+    "t": "1 · EL REGISTRO",
+    "c": "oro",
+    "s": "hoy no funciona con normalidad"
+   }
+  },
+  {
+   "texto": "Dos: si mueves dinero de otros, el riesgo se dispara.",
+   "parada": {
+    "t": "2 · DINERO AJENO",
+    "c": "rojo",
+    "s": "ahí el riesgo se dispara"
+   }
+  },
+  {
+   "texto": "Guárdalo. Es información, no asesoría legal."
+  }
+ ]
+}
