@@ -1,0 +1,19 @@
+{
+  "formato": 3,
+  "mundo": "arbol",
+  "voz_id": "es-MX-JorgeNeural",
+  "voz_ritmo": "+8%",
+  "regalo": "AGUINALDO",
+  "adornos": ["DISFRUTAR", "GUARDAR", "APRENDER"],
+  "cierre": ["FELIZ NAVIDAD", "FINTECH ARMY"],
+  "frases": [
+    {"texto": "Antes de gastar el aguinaldo, haz esto."},
+    {"texto": "Divídelo en tres."},
+    {"texto": "Una parte para disfrutar: es Navidad, te lo ganaste."},
+    {"texto": "Una parte para guardar: enero siempre llega."},
+    {"texto": "Y una parte para aprender algo que te haga ganar más el año que viene."},
+    {"texto": "Pero la que casi todos se saltan es la tercera."},
+    {"texto": "¿Cuál te cuesta más a ti?"},
+    {"texto": "Feliz Navidad, Fintech Army."}
+  ]
+}
