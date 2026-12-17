@@ -179,3 +179,12 @@ De dónde salen los clips:
 7. Comprueba que el `.mp4` tiene audio y la duración esperada. En Buffer se programa con un `asset` de tipo `video` (dirección de raw.githubusercontent.com fijada al commit que contiene el `.mp4`) y `metadata.instagram` con `type: reel` y `shouldShareToFeed: true`.
 
 La voz actual es una voz latina de biblioteca. Si el dueño decide usar su propia voz clonada, solo cambia el `voiceId`. `herramientas/reel.py` (texto animado sin voz) queda solo como respaldo para pruebas de imagen.
+
+
+## Formato 3: un mundo, una toma (desde el 17 de diciembre de 2026)
+
+El dueño aprobó este formato el 17 de diciembre de 2026 y es el que se usa para los reels nuevos. Lo genera `herramientas/reel_mundo.py` (guiones con `"formato": 3`): una sola escena sin cortes, cámara continua, cada idea es un objeto del mundo y el texto es mínimo. Mundos disponibles: `arbol` (Navidad), `reloj` (fin de año) y `camino` (carretera con pórticos; sirve para cualquier tema: cada frase con `"parada"` es un pórtico con un texto corto).
+
+Plan de fin de año, ya programado en Buffer: reel de Navidad el 22 de diciembre, reel de fin de año el 29 de diciembre y la serie «El USDT no es una divisa», un reel diario del 4 al 10 de enero de 2027 (carpeta `2027-01-04/`). Hasta el 3 de enero solo se publica además el parte diario; no se publican noticias.
+
+Enfoque de la serie, pedido por el dueño: el USDT es un criptoactivo y no una divisa, así lo trata la ley en Venezuela y en otros países, y el P2P no se hace solo con USDT. Se dice desde la norma, con prudencia y sin señalar a las autoridades.
