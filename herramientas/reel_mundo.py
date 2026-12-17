@@ -138,7 +138,12 @@ class Mundo:
                 self.pal.append((gr, gr[0][1], fin, i))
             f["_ini"], f["_dur"] = t, dur[i] + PAUSA
             t += dur[i] + PAUSA
-        self.total = t + 1.6
+        self.total = t + self.COLA
+        self.plan()
+
+    COLA = 1.6
+
+    def plan(self):
         c = self.c
         self.sal = c[1] + 0.15                       # se abre el regalo
         self.lleg = [c[2] + 0.25, c[3] + 0.25, c[4] + 0.25]   # cada luz enciende su adorno
@@ -616,6 +621,12 @@ class Mundo:
             a2 = fuera((dt - 0.55) / 0.4)
             self.texto(cr, l2, CX, 505 + (1 - a2) * 20, 66, BLANCO, alfa=a2, borde=11)
 
+    def sonidos(self):
+        out = [(self.sal, 392, 0.5, 0.10)]
+        out += [(self.lleg[i], f, 1.1, 0.16) for i, f in enumerate((659.25, 783.99, 987.77))]
+        out += [(self.estrella + j * 0.09, f, 1.4, 0.11) for j, f in enumerate((1046.5, 1318.5, 1568.0, 2093.0))]
+        return out
+
     def cuadro(self, t):
         surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
         cr = cairo.Context(surf)
@@ -646,6 +657,392 @@ class Mundo:
         return surf
 
 
+class Cam2:
+    def __init__(self, xc, yc, th, z):
+        self.xc, self.yc, self.th, self.z = xc, yc, th, z
+        self.c, self.s = math.cos(th), math.sin(th)
+
+    def p(self, x, y, z=0.0):
+        xr = (x - self.xc) * self.c - z * self.s
+        zr = (x - self.xc) * self.s + z * self.c
+        k = self.z * D / (D - zr)
+        return CX + xr * k, CY - (y - self.yc) * k, k
+
+
+RR = 5.0                                   # radio de la esfera del reloj
+ANG = [-60.0, -30.0, -12.0]                # grados (desde las 12) de las tres preguntas
+COL_PREG = [HIELO, ORO, ROJO]
+
+
+class Reloj(Mundo):
+    """Mundo "reloj": una torre de reloj acercándose a las doce. 8 frases:
+    gancho, pregunta 1, pregunta 2, anuncio de la 3, pregunta 3, remate, despedida, cierre."""
+    COLA = 2.8
+
+    def __init__(self, g):
+        self.g = g
+        self.frases = g["frases"]
+        rnd = random.Random(11)
+        self.copos = [(rnd.random() * W, rnd.random() * H, 1.5 + rnd.random() * 3.5, 25 + rnd.random() * 60,
+                       rnd.random() * 6.28, rnd.choice((0.35, 0.6, 1.0))) for _ in range(90)]
+        self.estrellas = [(rnd.random() * W * 2, rnd.random() * 1900, 0.8 + rnd.random() * 2.2, rnd.random() * 6.28)
+                          for _ in range(170)]
+        self.edif = []
+        x = -46.0
+        while x < 46:
+            w = 1.6 + rnd.random() * 2.6
+            self.edif.append((x, w, 3 + rnd.random() * 9, rnd.random()))
+            x += w + 0.25
+        self.fuegos = [(0.0, -4.6, 5.2, ORO), (0.3, 4.8, 5.8, ROJO), (0.6, -5.0, -2.5, HIELO), (0.9, 5.0, -1.5, BLANCO),
+                       (1.2, 0.0, 6.6, ORO), (1.5, -5.2, 1.5, ROJO), (1.8, 5.2, 2.2, ORO), (2.1, -3.5, -6.0, HIELO),
+                       (2.4, 3.8, -5.5, ROJO), (2.7, 0.0, -7.0, ORO)]
+        self.chispas = [(rnd.random() * 6.283, 0.55 + rnd.random() * 0.45, rnd.random()) for _ in range(46)]
+        self.confeti = [(rnd.random() * W, rnd.random() * H, 8 + rnd.random() * 10, 260 + rnd.random() * 260,
+                         rnd.random() * 6.28, rnd.choice((ORO, BLANCO, ROJO, HIELO))) for _ in range(70)]
+
+    def plan(self):
+        c = self.c
+        self.sal = c[0]
+        self.lleg = [c[1] + 0.35, c[2] + 0.35, c[4] + 0.2]
+        self.estrella = c[7] + 0.1          # medianoche
+        self.manecilla = [(0.0, -90.0), (c[0] + 0.6, -84.0), (self.lleg[0], ANG[0]), (self.lleg[1] - 1.1, ANG[0] + 5),
+                          (self.lleg[1], ANG[1]), (c[3], ANG[1] + 4), (self.lleg[2], ANG[2]), (c[6], ANG[2] + 3),
+                          (self.estrella - 0.5, -3.0), (self.estrella, 0.0), (self.total + 1, 0.0)]
+
+        def pos(a, r):
+            a = math.radians(a)
+            return r * math.sin(a), r * math.cos(a)
+        m = [pos(a, RR + 0.2) for a in ANG]
+        self.claves = [
+            (0.0, -3.1, 0.5, -0.34, 150), (c[0] + 0.8, -3.3, 0.9, -0.30, 165),
+            (self.lleg[0] + 0.1, m[0][0] + 0.9, m[0][1] - 0.7, -0.22, 178), (self.lleg[1] - 1.1, m[0][0] + 1.0, m[0][1] - 0.5, -0.17, 186),
+            (self.lleg[1] + 0.1, m[1][0] + 0.6, m[1][1] - 1.0, -0.08, 184), (c[3], m[1][0] + 0.7, m[1][1] - 0.9, -0.03, 192),
+            (self.lleg[2] + 0.1, m[2][0] + 0.25, m[2][1] - 1.15, 0.07, 196), (c[5] + 0.3, m[2][0] + 0.3, m[2][1] - 1.1, 0.12, 226),
+            (c[6] + 0.9, 0.0, 0.2, 0.20, 96), (self.estrella, 0.0, 0.55, 0.06, 92),
+            (self.estrella + 1.3, 0.0, 0.8, -0.06, 88), (self.total + 0.5, 0.0, 0.9, -0.14, 85),
+        ]
+
+    def interp(self, tabla, t, suave=True):
+        for i in range(len(tabla) - 1):
+            if t <= tabla[i + 1][0]:
+                u = (t - tabla[i][0]) / max(1e-6, tabla[i + 1][0] - tabla[i][0])
+                u = sm(u) if suave else clamp(u)
+                return [tabla[i][j] + (tabla[i + 1][j] - tabla[i][j]) * u for j in range(1, len(tabla[i]))]
+        return list(tabla[-1][1:])
+
+    def camara(self, t):
+        v = self.interp(self.claves, t)
+        v[0] += 0.04 * math.sin(t * 1.1)
+        v[1] += 0.03 * math.sin(t * 1.4 + 1)
+        v[2] += 0.015 * math.sin(t * 0.8)
+        return Cam2(*v)
+
+    def angulo(self, t):
+        a = self.interp(self.manecilla, t)[0]
+        if t < self.estrella:      # pequeño tic de segundero
+            a += 0.5 * math.sin(t * 6.2832) ** 8
+        return a
+
+    def sonidos(self):
+        out = [(self.lleg[i], f, 1.1, 0.15) for i, f in enumerate((659.25, 783.99, 987.77))]
+        tt = 0.5
+        while tt < self.estrella - 0.3:
+            out.append((tt, 1800, 0.05, 0.035))
+            tt += 0.5
+        out += [(self.estrella, 196.0, 2.4, 0.30), (self.estrella, 392.0, 2.2, 0.16)]
+        out += [(self.estrella + 0.25 + j * 0.1, f, 1.3, 0.09) for j, f in enumerate((1046.5, 1318.5, 1568.0, 2093.0))]
+        return out
+
+    # ---------- dibujo ----------
+    def circulo(self, cr, cam, r, z, cx=0.0, cy=0.0, n=72):
+        for j in range(n):
+            a = 6.2832 * j / n
+            x, y, _ = cam.p(cx + r * math.sin(a), cy + r * math.cos(a), z)
+            (cr.move_to if j == 0 else cr.line_to)(x, y)
+        cr.close_path()
+
+    def fondo(self, cr, cam, t):
+        g = cairo.LinearGradient(0, 0, 0, H)
+        g.add_color_stop_rgb(0, 0.004, 0.04, 0.09)
+        g.add_color_stop_rgb(0.65, 0.02, 0.13, 0.25)
+        g.add_color_stop_rgb(1, 0.07, 0.22, 0.38)
+        cr.set_source(g)
+        cr.paint()
+        for (x, y, r, f) in self.estrellas:
+            sx = (x - cam.th * 300 - cam.xc * 14) % (W * 2) - W / 2
+            sy = (y + cam.yc * 16) % 1900
+            if -5 < sx < W + 5:
+                cr.set_source_rgba(1, 1, 0.95, 0.4 + 0.4 * math.sin(t * 2.2 + f))
+                cr.arc(sx, sy, r, 0, 6.2832)
+                cr.fill()
+        # fuegos artificiales (detrás de la torre)
+        for (dt0, fx, fy, col) in self.fuegos:
+            dt = t - self.estrella - dt0
+            if dt < 0:
+                continue
+            dt = dt % 3.3
+            if dt > 1.9:
+                continue
+            x, y, k = cam.p(fx, fy, -3.0)
+            av = 1 - math.exp(-3.0 * dt)
+            al = clamp(1.25 - dt / 1.5)
+            self.brillo(cr, x, y, 4.2 * k * av, col, 0.42 * al)
+            n = 34
+            for j in range(n):
+                a = 6.2832 * j / n + fx
+                rad = (3.0 + 1.1 * math.sin(j * 7.3)) * av * k
+                px, py = x + math.cos(a) * rad, y + math.sin(a) * rad + 0.9 * k * dt * dt
+                cr.set_source_rgba(*mix(col, (1, 1, 1), 0.35), al)
+                cr.arc(px, py, max(2.5, 0.085 * k * (1.2 - av * 0.5)), 0, 6.2832)
+                cr.fill()
+                cr.set_source_rgba(col[0], col[1], col[2], al * 0.35)
+                cr.set_line_width(max(2, 0.04 * k))
+                cr.move_to(x + math.cos(a) * rad * 0.72, y + math.sin(a) * rad * 0.72 + 0.9 * k * dt * dt * 0.6)
+                cr.line_to(px, py)
+                cr.stroke()
+        # ciudad al fondo
+        for (x, w, h, f) in self.edif:
+            x0, y0, k = cam.p(x, -8.5, -16.0)
+            x1, y1, _ = cam.p(x + w, -8.5 + h, -16.0)
+            cr.set_source_rgb(0.015, 0.075 + 0.03 * f, 0.15 + 0.04 * f)
+            cr.rectangle(x0, y1, x1 - x0, H - y1)
+            cr.fill()
+            cr.set_source_rgba(1, 0.85, 0.45, 0.55)
+            nv = int(h / 1.1)
+            for j in range(nv):
+                for i in range(2):
+                    if math.sin(j * 5.1 + i * 3.7 + f * 40) > 0.1:
+                        wx, wy, _ = cam.p(x + w * (0.25 + 0.4 * i), -8.5 + h - 0.8 - j * 1.1, -16.0)
+                        cr.rectangle(wx, wy, 0.22 * k, 0.3 * k)
+                        cr.fill()
+
+    def torre(self, cr, cam):
+        for z, col in ((-1.6, (0.02, 0.07, 0.13)), (0.0, (0.04, 0.12, 0.21))):
+            x0, y0, _ = cam.p(-3.6, -4.2, z)
+            x1, y1, _ = cam.p(3.6, -4.2, z)
+            cr.set_source_rgb(*col)
+            cr.move_to(x0, y0)
+            cr.line_to(x1, y1)
+            cr.line_to(x1 + (x1 - x0) * 0.06, H + 50)
+            cr.line_to(x0 - (x1 - x0) * 0.06, H + 50)
+            cr.close_path()
+            cr.fill()
+        x0, y0, k = cam.p(-3.9, -5.6, 0.1)
+        x1, y1, _ = cam.p(3.9, -5.6, 0.1)
+        cr.set_source_rgb(*mix(ORO, (0, 0, 0), 0.35))
+        cr.rectangle(x0, y0, x1 - x0, 0.28 * k)
+        cr.fill()
+
+    def esfera(self, cr, cam, t, a_min):
+        # canto y aro dorado
+        self.circulo(cr, cam, RR + 0.75, -0.7)
+        cr.set_source_rgb(*mix(ORO, (0, 0, 0), 0.6))
+        cr.fill()
+        self.circulo(cr, cam, RR + 0.75, 0.0)
+        x0, _, _ = cam.p(-RR - 0.75, 0)
+        x1, _, _ = cam.p(RR + 0.75, 0)
+        g = cairo.LinearGradient(x0, 0, x1, H)
+        g.add_color_stop_rgb(0, *mix(ORO, (1, 1, 1), 0.45))
+        g.add_color_stop_rgb(0.5, *ORO)
+        g.add_color_stop_rgb(1, *mix(ORO, (0, 0, 0), 0.45))
+        cr.set_source(g)
+        cr.fill()
+        self.circulo(cr, cam, RR, 0.03)
+        cx, cy, k = cam.p(0, 0, 0.03)
+        g = cairo.RadialGradient(cx, cy - RR * k * 0.3, RR * k * 0.1, cx, cy, RR * k * 1.05)
+        g.add_color_stop_rgb(0, 0.07, 0.24, 0.40)
+        g.add_color_stop_rgb(1, 0.01, 0.09, 0.17)
+        cr.set_source(g)
+        cr.fill()
+        # tramo recorrido
+        cr.move_to(cx, cy)
+        n = 40
+        for j in range(n + 1):
+            a = math.radians(-90 + (a_min + 90) * j / n)
+            x, y, _ = cam.p(RR * 0.985 * math.sin(a), RR * 0.985 * math.cos(a), 0.04)
+            cr.line_to(x, y)
+        cr.close_path()
+        cr.set_source_rgba(ORO[0], ORO[1], ORO[2], 0.13)
+        cr.fill()
+        # marcas y números
+        for j in range(60):
+            a = math.radians(j * 6)
+            hora = j % 5 == 0
+            xa, ya, _ = cam.p((RR * (0.86 if hora else 0.93)) * math.sin(a), (RR * (0.86 if hora else 0.93)) * math.cos(a), 0.05)
+            xb, yb, _ = cam.p(RR * 0.975 * math.sin(a), RR * 0.975 * math.cos(a), 0.05)
+            cr.set_source_rgba(BLANCO[0], BLANCO[1], BLANCO[2], 0.95 if hora else 0.45)
+            cr.set_line_width(max(1.5, (0.085 if hora else 0.03) * k))
+            cr.set_line_cap(cairo.LINE_CAP_ROUND)
+            cr.move_to(xa, ya)
+            cr.line_to(xb, yb)
+            cr.stroke()
+        for hnum in range(1, 13):
+            a = math.radians(hnum * 30)
+            x, y, kk = cam.p(RR * 0.70 * math.sin(a), RR * 0.70 * math.cos(a), 0.05)
+            col = ORO if hnum == 12 else BLANCO
+            self.texto(cr, str(hnum), x, y + 0.27 * kk, 0.78 * kk, col, fam="Poppins", alfa=0.95 if hnum == 12 else 0.75)
+
+    def placa(self, cr, cam, t):
+        x, y, k = cam.p(0, -2.35, 0.12)
+        u = clamp((t - self.estrella) / 0.5)
+        nuevo = u > 0.5
+        sy = abs(math.cos(math.pi * u)) if 0 < u < 1 else 1.0
+        w, h = 3.3 * k, 1.35 * k
+        cr.save()
+        cr.translate(x, y)
+        cr.scale(1 + 0.18 * math.sin(math.pi * clamp((t - self.estrella - 0.25) / 0.5)) * nuevo, max(0.04, sy))
+        if nuevo:
+            self.brillo(cr, 0, 0, 3.4 * k, ORO, 0.6)
+        self.redondo(cr, -w / 2, -h / 2, w, h, h * 0.22)
+        cr.set_source_rgb(*(ORO if nuevo else (0.02, 0.08, 0.15)))
+        cr.fill_preserve()
+        cr.set_source_rgb(*(BLANCO if nuevo else ORO))
+        cr.set_line_width(0.07 * k)
+        cr.stroke()
+        a1, a2 = self.g.get("anos", ["2026", "2027"])
+        self.texto(cr, a2 if nuevo else a1, 0, h * 0.27, 0.98 * k, AZUL if nuevo else BLANCO)
+        cr.restore()
+
+    def manecillas(self, cr, cam, t, a_min):
+        def mano(ang, largo, ancho, col):
+            a = math.radians(ang)
+            dx, dy = math.sin(a), math.cos(a)
+            px, py = dy, -dx
+            pts = [(-0.5 * dx + px * ancho, -0.5 * dy + py * ancho), (largo * dx + px * ancho * 0.25, largo * dy + py * ancho * 0.25),
+                   ((largo + 0.25) * dx, (largo + 0.25) * dy), (largo * dx - px * ancho * 0.25, largo * dy - py * ancho * 0.25),
+                   (-0.5 * dx - px * ancho, -0.5 * dy - py * ancho)]
+            for z, c2, al in ((0.12, (0, 0, 0), 0.35), (0.35, col, 1.0)):
+                for j, (x, y) in enumerate(pts):
+                    sx, sy, _ = cam.p(x + (0.12 if z < 0.2 else 0), y - (0.12 if z < 0.2 else 0), z)
+                    (cr.move_to if j == 0 else cr.line_to)(sx, sy)
+                cr.close_path()
+                cr.set_source_rgba(c2[0], c2[1], c2[2], al)
+                cr.fill()
+        mano(a_min / 12.0, RR * 0.47, 0.2, mix(ORO, (0, 0, 0), 0.15))
+        mano(a_min, RR * 0.83, 0.15, BLANCO)
+        x, y, k = cam.p(0, 0, 0.45)
+        self.bola(cr, x, y, 0.34 * k, ORO)
+        # luz guía en la punta
+        a = math.radians(a_min)
+        for j in range(7, 0, -1):
+            aa = math.radians(self.angulo(t - j * 0.04))
+            x2, y2, k2 = cam.p(RR * 0.9 * math.sin(aa), RR * 0.9 * math.cos(aa), 0.5)
+            self.brillo(cr, x2, y2, 0.2 * k2, ORO, 0.18 * (1 - j / 8))
+        x, y, k = cam.p(RR * 0.9 * math.sin(a), RR * 0.9 * math.cos(a), 0.5)
+        self.brillo(cr, x, y, (0.75 + 0.1 * math.sin(t * 9)) * k, (1, 0.9, 0.55), 0.95)
+        cr.set_source_rgb(1, 1, 0.95)
+        cr.arc(x, y, 0.09 * k, 0, 6.2832)
+        cr.fill()
+
+    def preguntas(self, cr, cam, t):
+        for i in (0, 1, 2):
+            a = math.radians(ANG[i])
+            x, y, k = cam.p((RR + 0.2) * math.sin(a), (RR + 0.2) * math.cos(a), 0.55)
+            luz = clamp((t - self.lleg[i]) / 0.25)
+            col = COL_PREG[i]
+            golpe = 1.0
+            dt = t - self.lleg[i]
+            if 0 <= dt < 0.6:
+                golpe = 1 + 0.3 * math.sin(math.pi * dt / 0.6) * (1 - dt / 0.6)
+            enf = 0.0
+            if i == 2 and self.c[5] <= t < self.c[6] + 0.3:
+                enf = 0.5 + 0.5 * math.sin((t - self.c[5]) * 7)
+            r = 0.62 * k * golpe * (1 + 0.07 * enf)
+            if luz > 0:
+                self.brillo(cr, x, y, r * (2.5 + 0.4 * math.sin(t * 3 + i) + 1.2 * enf), col, 0.55 * luz)
+            cr.set_source_rgb(*mix(ORO, (0, 0, 0), 0.25))
+            cr.arc(x, y, r * 1.13, 0, 6.2832)
+            cr.fill()
+            self.bola(cr, x, y, r, col, luz)
+            self.texto(cr, str(i + 1), x, y + r * 0.37, r * 1.05, BLANCO if luz > 0.5 else (0.6, 0.66, 0.72), alfa=0.98)
+            if luz > 0.5 and cam.z > 135:
+                ap = rebote((t - self.lleg[i] - 0.1) / 0.45) if t < self.lleg[i] + 0.6 else 1.0
+                al = clamp((cam.z - 135) / 25) * clamp(1 - (abs(x - CX) - 380) / 160)
+                if i < 2:
+                    al *= 1 - clamp((t - self.lleg[i + 1] + 0.5) / 0.4)
+                tam = clamp(0.36 * k, 30, 66) * ap
+                if tam > 6 and al > 0.02:
+                    nombre = self.g["adornos"][i]
+                    cr.select_font_face("Poppins Black")
+                    cr.set_font_size(tam)
+                    e = cr.text_extents(nombre)
+                    bw, bh = e[2] + tam * 0.8, tam * 1.5
+                    bx = clamp(x - bw / 2 + 0.9 * k, 40, W - 40 - bw)
+                    by = y + r + tam * 0.5
+                    cr.set_source_rgba(AZUL[0], AZUL[1], AZUL[2], 0.92 * al)
+                    self.redondo(cr, bx, by, bw, bh, bh / 2)
+                    cr.fill_preserve()
+                    cr.set_source_rgba(col[0], col[1], col[2], al)
+                    cr.set_line_width(max(2, tam * 0.07))
+                    cr.stroke()
+                    self.texto(cr, nombre, bx + bw / 2, by + bh * 0.72, tam, BLANCO, alfa=al)
+
+    def polvo(self, cr, cam, t, capa):
+        for (x, y, r, v, f, c) in self.copos:
+            if c != capa:
+                continue
+            sx = (x + 22 * math.sin(t * 0.7 + f) - cam.th * 420 * c - cam.xc * 60 * c) % W
+            sy = (y - v * c * t * 0.6 + cam.yc * 70 * c) % H
+            cr.set_source_rgba(1, 0.92, 0.6, (0.18 + 0.4 * c) * (0.6 + 0.4 * math.sin(t * 3 + f)))
+            cr.arc(sx, sy, r * c, 0, 6.2832)
+            cr.fill()
+
+    def lluvia(self, cr, t):
+        dt = t - self.estrella - 0.2
+        if dt < 0:
+            return
+        for (x, y, s, v, f, col) in self.confeti:
+            yy = (y - H + v * dt) if (y - H + v * dt) < H else ((y + v * dt) % H)
+            if yy < -20:
+                continue
+            xx = x + 40 * math.sin(dt * 2 + f)
+            cr.save()
+            cr.translate(xx, yy)
+            cr.rotate(dt * 3 + f)
+            cr.scale(1, abs(math.cos(dt * 4 + f)) * 0.9 + 0.1)
+            cr.set_source_rgba(col[0], col[1], col[2], 0.9)
+            cr.rectangle(-s / 2, -s / 3, s, s * 0.66)
+            cr.fill()
+            cr.restore()
+
+    def cuadro(self, t):
+        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+        cr = cairo.Context(surf)
+        cam = self.camara(t)
+        a_min = self.angulo(t)
+        self.fondo(cr, cam, t)
+        self.polvo(cr, cam, t, 0.35)
+        self.torre(cr, cam)
+        self.esfera(cr, cam, t, a_min)
+        self.placa(cr, cam, t)
+        self.manecillas(cr, cam, t, a_min)
+        self.preguntas(cr, cam, t)
+        self.polvo(cr, cam, t, 0.6)
+        self.polvo(cr, cam, t, 1.0)
+        dm = t - self.estrella
+        if 0 <= dm < 0.5:
+            cr.set_source_rgba(1, 0.95, 0.75, 0.55 * (1 - dm / 0.5))
+            cr.paint()
+        self.lluvia(cr, t)
+        g = cairo.LinearGradient(0, 0, 0, 620)
+        g.add_color_stop_rgba(0, 0, 0.03, 0.07, 0.6)
+        g.add_color_stop_rgba(1, 0, 0.03, 0.07, 0)
+        cr.set_source(g)
+        cr.rectangle(0, 0, W, 620)
+        cr.fill()
+        self.subtitulo(cr, t)
+        self.cierre(cr, t)
+        ent = clamp(t / 0.25)
+        if ent < 1:
+            cr.set_source_rgba(AZUL[0], AZUL[1], AZUL[2], 1 - ent)
+            cr.paint()
+        return surf
+
+
+MUNDOS = {"arbol": Mundo, "reloj": Reloj}
+
+
+
 # ---------- sonido ----------
 def campana(f, dur, vol, sr=44100):
     import array
@@ -668,11 +1065,8 @@ def efectos(m, ruta):
         for i, v in enumerate(s):
             if o + i < len(pista):
                 pista[o + i] = max(-32767, min(32767, pista[o + i] + v))
-    pon(m.sal, campana(392, 0.5, 0.10))
-    for i, f in enumerate((659.25, 783.99, 987.77)):
-        pon(m.lleg[i], campana(f, 1.1, 0.16))
-    for j, f in enumerate((1046.5, 1318.5, 1568.0, 2093.0)):
-        pon(m.estrella + j * 0.09, campana(f, 1.4, 0.11))
+    for (t0, f, dur, vol) in m.sonidos():
+        pon(t0, campana(f, dur, vol))
     with wave.open(ruta, "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
@@ -723,14 +1117,15 @@ def main():
     fuentes()
     with open(sys.argv[1], encoding="utf-8") as fh:
         g = json.load(fh)
-    m = Mundo(g)
+    m = MUNDOS[g.get("mundo", "arbol")](g)
     salida = sys.argv[2]
     if "--muestras" in sys.argv:
         m.tiempos([len(f["texto"]) / 15.5 + 0.1 for f in m.frases], [[] for _ in m.frases])
         os.makedirs(salida, exist_ok=True)
         ts = [float(x) for x in sys.argv[sys.argv.index("--muestras") + 1:]] or \
-            [0.3, m.c[0] + 1.0, m.sal + 0.3, m.sal + 1.1, m.lleg[0] - 0.4, m.lleg[0] + 0.7, m.lleg[1] - 0.5, m.lleg[1] + 0.7,
-             m.lleg[2] + 0.7, m.c[5] + 1.0, m.c[6] + 0.6, m.c[6] + 1.6, m.c[7] + 0.4, m.c[7] + 1.9]
+            [0.3, m.c[0] + 1.2, m.c[1] + 0.2, m.lleg[0] + 0.7, m.lleg[1] - 0.5, m.lleg[1] + 0.7, m.c[3] + 0.8,
+             m.lleg[2] + 0.7, m.c[5] + 1.2, m.c[6] + 0.5, m.c[6] + 1.4, m.estrella - 0.2, m.estrella + 0.2, m.estrella + 0.9,
+             m.estrella + 1.8, m.total - 0.3]
         for i, t in enumerate(ts):
             m.cuadro(t).write_to_png(os.path.join(salida, f"m{i:02d}.png"))
         print("total", round(m.total, 2), "cues", [round(x, 2) for x in m.c])

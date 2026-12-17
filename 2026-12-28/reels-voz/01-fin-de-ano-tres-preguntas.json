@@ -1,0 +1,19 @@
+{
+  "formato": 3,
+  "mundo": "reloj",
+  "voz_id": "es-MX-JorgeNeural",
+  "voz_ritmo": "+8%",
+  "anos": ["2026", "2027"],
+  "adornos": ["¿CUÁNTO GANASTE?", "¿EN QUÉ SE FUE?", "¿CUÁNTAS FUENTES?"],
+  "cierre": ["FELIZ AÑO", "FINTECH ARMY"],
+  "frases": [
+    {"texto": "Tres preguntas de dinero antes de que acabe el año."},
+    {"texto": "Una: ¿sabes cuánto ganaste de verdad en 2026?", "voz": "Una: ¿sabes cuánto ganaste de verdad en dos mil veintiséis?"},
+    {"texto": "Dos: ¿sabes en qué se te fue?"},
+    {"texto": "Y la tres es la que más duele:"},
+    {"texto": "¿de cuántas fuentes depende tu ingreso?"},
+    {"texto": "Si la respuesta es una sola, ya tienes tu meta para 2027.", "voz": "Si la respuesta es una sola, ya tienes tu meta para dos mil veintisiete."},
+    {"texto": "Coméntala, y nos vemos el año que viene."},
+    {"texto": "Feliz año, Fintech Army."}
+  ]
+}
