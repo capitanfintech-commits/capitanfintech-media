@@ -1,0 +1,102 @@
+{
+  "fecha": "23 de diciembre de 2026",
+  "cripto": [
+    {
+      "nombre": "Bitcoin",
+      "simbolo": "BTC",
+      "precio": 46932,
+      "cambio": -1.5
+    },
+    {
+      "nombre": "Ethereum",
+      "simbolo": "ETH",
+      "precio": 1517.0,
+      "cambio": -1.33
+    },
+    {
+      "nombre": "BNB",
+      "simbolo": "BNB",
+      "precio": 453.18,
+      "cambio": -1.04
+    },
+    {
+      "nombre": "XRP",
+      "simbolo": "XRP",
+      "precio": 0.7698,
+      "cambio": -0.75
+    },
+    {
+      "nombre": "Solana",
+      "simbolo": "SOL",
+      "precio": 58.79,
+      "cambio": -2.68
+    }
+  ],
+  "magnificas": [
+    {
+      "nombre": "Apple",
+      "simbolo": "AAPL",
+      "precio": 342.43,
+      "cambio": 0.26
+    },
+    {
+      "nombre": "Microsoft",
+      "simbolo": "MSFT",
+      "precio": 460.21,
+      "cambio": 0.28
+    },
+    {
+      "nombre": "Nvidia",
+      "simbolo": "NVDA",
+      "precio": 140.81,
+      "cambio": 4.36
+    },
+    {
+      "nombre": "Alphabet",
+      "simbolo": "GOOGL",
+      "precio": 289.42,
+      "cambio": -0.17
+    },
+    {
+      "nombre": "Amazon",
+      "simbolo": "AMZN",
+      "precio": 273.24,
+      "cambio": 0.15
+    },
+    {
+      "nombre": "Meta",
+      "simbolo": "META",
+      "precio": 730.22,
+      "cambio": -0.25
+    },
+    {
+      "nombre": "Tesla",
+      "simbolo": "TSLA",
+      "precio": 394.02,
+      "cambio": 0.47
+    }
+  ],
+  "indices": [
+    {
+      "nombre": "S&P 500",
+      "simbolo": "",
+      "precio": 7378.44,
+      "cambio": 0.83,
+      "sin_dolar": true
+    },
+    {
+      "nombre": "Nasdaq",
+      "simbolo": "",
+      "precio": 25028.96,
+      "cambio": 1.14,
+      "sin_dolar": true
+    },
+    {
+      "nombre": "Dow Jones",
+      "simbolo": "",
+      "precio": 50106.46,
+      "cambio": 0.65,
+      "sin_dolar": true
+    }
+  ]
+}
