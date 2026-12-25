@@ -1,0 +1,35 @@
+{
+  "fecha": "25 de diciembre de 2026",
+  "cripto": [
+    {
+      "nombre": "Bitcoin",
+      "simbolo": "BTC",
+      "precio": 49710,
+      "cambio": 2.65
+    },
+    {
+      "nombre": "Ethereum",
+      "simbolo": "ETH",
+      "precio": 1583.54,
+      "cambio": 2.5
+    },
+    {
+      "nombre": "BNB",
+      "simbolo": "BNB",
+      "precio": 466.48,
+      "cambio": 1.77
+    },
+    {
+      "nombre": "XRP",
+      "simbolo": "XRP",
+      "precio": 0.8164,
+      "cambio": 2.26
+    },
+    {
+      "nombre": "Solana",
+      "simbolo": "SOL",
+      "precio": 61.13,
+      "cambio": 1.54
+    }
+  ]
+}
